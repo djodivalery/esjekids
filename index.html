@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EsjeKids — Dunia Belajar Anak Usia 4 Tahun</title>
+  <meta name="description" content="EsjeKids adalah aplikasi web edukasi interaktif untuk anak usia 4 tahun: Huruf A-Z, Angka 1-10, Warna, Bentuk, Hewan, Hijaiyah, Bahasa Inggris Dasar, Puzzle Mencocokkan, dan Papan Gambar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Background organic accents -->
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btn-home" class="brand-btn" type="button" aria-label="Kembali ke beranda">
+        <span class="brand-icon" aria-hidden="true">⭐</span>
+        <span class="brand-text">EsjeKids</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <button id="btn-stars" class="stat-pill star-pill" type="button" title="Lihat Koleksi Stiker">
+        <span aria-hidden="true">🌟</span>
+        <span id="star-count">0</span>
+      </button>
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Atur suara" title="Suara Aktif">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+      </button>
+      <button id="btn-parent" class="icon-btn parent-btn" type="button" aria-label="Mode Orang Tua" title="Mode Orang Tua">
+        <span aria-hidden="true">🔒</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="app-main">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view view-active" aria-label="Beranda Belajar">
+      <div class="hero-card">
+        <div class="hero-greeting">
+          <h1 id="greeting-title">Halo, Adik Hebat! 👋</h1>
+          <p class="hero-subtitle">Ayo pilih permainan seru hari ini. Dapatkan bintang di setiap tantangan!</p>
+          <div class="hero-actions">
+            <button id="btn-quick-play" class="btn-tactile btn-amber" type="button">
+              <span aria-hidden="true">▶️</span> Main Sekarang
+            </button>
+            <button id="btn-sticker-book" class="btn-tactile btn-cream" type="button">
+              <span aria-hidden="true">🏆</span> Buku Stiker
+            </button>
+          </div>
+        </div>
+        <div class="hero-mascot" aria-hidden="true">
+          <div class="mascot-circle">
+            <span class="mascot-emoji">🦁</span>
+          </div>
+          <div class="mascot-speech" id="mascot-speech">Siap belajar?</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Pilih Dunia Belajar</h2>
+        <span class="section-tag">9 Aktivitas Seru</span>
+      </div>
+
+      <div class="module-grid" role="list">
+        <button class="module-card card-coral" data-module="huruf" type="button" role="listitem" id="mod-huruf">
+          <div class="module-badge" id="badge-huruf">0/5</div>
+          <div class="module-icon" aria-hidden="true">ABC</div>
+          <h3>Huruf A–Z</h3>
+          <p>Kenal huruf & suara kata</p>
+        </button>
+
+        <button class="module-card card-teal" data-module="angka" type="button" role="listitem" id="mod-angka">
+          <div class="module-badge" id="badge-angka">0/5</div>
+          <div class="module-icon" aria-hidden="true">123</div>
+          <h3>Angka 1–10</h3>
+          <p>Hitung benda satu per satu</p>
+        </button>
+
+        <button class="module-card card-amber" data-module="warna" type="button" role="listitem" id="mod-warna">
+          <div class="module-badge" id="badge-warna">0/5</div>
+          <div class="module-icon" aria-hidden="true">🎨</div>
+          <h3>Warna Ceria</h3>
+          <p>Kenal 8 warna dasar</p>
+        </button>
+
+        <button class="module-card card-blue" data-module="bentuk" type="button" role="listitem" id="mod-bentuk">
+          <div class="module-badge" id="badge-bentuk">0/5</div>
+          <div class="module-icon" aria-hidden="true">🔺</div>
+          <h3>Bentuk Seru</h3>
+          <p>Lingkaran, segitiga & lainnya</p>
+        </button>
+
+        <button class="module-card card-green" data-module="hewan" type="button" role="listitem" id="mod-hewan">
+          <div class="module-badge" id="badge-hewan">0/5</div>
+          <div class="module-icon" aria-hidden="true">🐘</div>
+          <h3>Dunia Hewan</h3>
+          <p>Tebak nama & suara hewan</p>
+        </button>
+
+        <button class="module-card card-emerald" data-module="hijaiyah" type="button" role="listitem" id="mod-hijaiyah">
+          <div class="module-badge" id="badge-hijaiyah">0/5</div>
+          <div class="module-icon icon-arabic" aria-hidden="true">ا ب</div>
+          <h3>Hijaiyah</h3>
+          <p>Kenal huruf Alif sampai Ya</p>
+        </button>
+
+        <button class="module-card card-sky" data-module="inggris" type="button" role="listitem" id="mod-inggris">
+          <div class="module-badge" id="badge-inggris">0/5</div>
+          <div class="module-icon" aria-hidden="true">🇬🇧</div>
+          <h3>Bahasa Inggris</h3>
+          <p>Kosakata dasar sehari-hari</p>
+        </button>
+
+        <button class="module-card card-orange" data-module="puzzle" type="button" role="listitem" id="mod-puzzle">
+          <div class="module-badge badge-game" id="badge-puzzle">Game</div>
+          <div class="module-icon" aria-hidden="true">🧩</div>
+          <h3>Puzzle Pasangan</h3>
+          <p>Cocokkan kartu gambar sama</p>
+        </button>
+
+        <button class="module-card card-berry" data-module="gambar" type="button" role="listitem" id="mod-gambar">
+          <div class="module-badge badge-free">Bebas</div>
+          <div class="module-icon" aria-hidden="true">🖍️</div>
+          <h3>Papan Gambar</h3>
+          <p>Coret-coret & simpan karya</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVITY VIEW (Huruf, Angka, Warna, Bentuk, Hewan) -->
+    <section id="view-activity" class="view" aria-label="Area Belajar">
+      <div class="activity-topbar">
+        <button id="btn-back-home" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2 id="activity-title">Huruf A–Z</h2>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Mode aktivitas">
+          <button id="tab-learn" class="mode-tab active" type="button" role="tab" aria-selected="true">Belajar</button>
+          <button id="tab-quiz" class="mode-tab" type="button" role="tab" aria-selected="false">Main Kuis</button>
+        </div>
+      </div>
+
+      <!-- Learn Panel -->
+      <div id="panel-learn" class="activity-panel">
+        <div class="learn-stage">
+          <button id="btn-prev-item" class="nav-arrow" type="button" aria-label="Sebelumnya">◀</button>
+          <div id="learn-card" class="learn-card" role="button" tabindex="0" aria-label="Ketuk untuk mendengar suara">
+            <!-- Populated dynamically -->
+          </div>
+          <button id="btn-next-item" class="nav-arrow" type="button" aria-label="Berikutnya">▶</button>
+        </div>
+        <div class="learn-actions">
+          <button id="btn-speak-item" class="btn-tactile btn-teal" type="button">
+            <span aria-hidden="true">🔊</span> Dengarkan Suara
+          </button>
+          <button id="btn-start-quiz-from-learn" class="btn-tactile btn-amber" type="button">
+            <span aria-hidden="true">🎯</span> Coba Kuis!
+          </button>
+        </div>
+        <div id="learn-strip" class="item-strip" aria-label="Daftar pilihan"></div>
+      </div>
+
+      <!-- Quiz Panel -->
+      <div id="panel-quiz" class="activity-panel hidden">
+        <div class="quiz-progress-row">
+          <div class="quiz-dots" id="quiz-dots" aria-label="Progres kuis"></div>
+          <span class="quiz-score-label" id="quiz-score-label">Bintang: 0</span>
+        </div>
+        <div class="quiz-prompt-card">
+          <p class="quiz-question" id="quiz-question">Mana huruf A?</p>
+          <button id="btn-repeat-question" class="btn-tactile btn-cream btn-sm" type="button">
+            <span aria-hidden="true">🔊</span> Ulangi Soal
+          </button>
+        </div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PUZZLE MATCHING VIEW -->
+    <section id="view-puzzle" class="view" aria-label="Puzzle Mencocokkan Kartu">
+      <div class="activity-topbar">
+        <button id="btn-back-from-puzzle" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2>Puzzle Pasangan</h2>
+        </div>
+        <button id="btn-restart-puzzle" class="btn-tactile btn-amber btn-sm" type="button">
+          <span aria-hidden="true">🔄</span> Acak Ulang
+        </button>
+      </div>
+
+      <div class="puzzle-status-bar">
+        <div class="puzzle-stat">Pasangan: <strong id="puzzle-pairs">0/6</strong></div>
+        <div class="puzzle-stat">Langkah: <strong id="puzzle-moves">0</strong></div>
+        <div class="puzzle-level-switch" role="group" aria-label="Pilih tingkat kesulitan">
+          <button id="btn-puzzle-easy" class="mode-tab active" type="button">Mudah (4)</button>
+          <button id="btn-puzzle-medium" class="mode-tab" type="button">Seru (6)</button>
+        </div>
+      </div>
+
+      <div id="puzzle-board" class="puzzle-board level-easy" aria-label="Papan kartu puzzle"></div>
+      <div id="puzzle-feedback" class="quiz-feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- DRAWING BOARD VIEW -->
+    <section id="view-draw" class="view" aria-label="Papan Gambar Bebas">
+      <div class="activity-topbar">
+        <button id="btn-back-from-draw" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2>Papan Gambar Bebas</h2>
+        </div>
+        <button id="btn-save-drawing" class="btn-tactile btn-green btn-sm" type="button">
+          <span aria-hidden="true">💾</span> Simpan
+        </button>
+      </div>
+
+      <div class="draw-workspace">
+        <div class="draw-toolbar">
+          <div class="color-palette" id="color-palette" aria-label="Pilihan warna kuas"></div>
+          <div class="tool-group">
+            <button id="btn-tool-brush" class="tool-btn active" type="button" title="Kuas">🖌️</button>
+            <button id="btn-tool-stamp" class="tool-btn" type="button" title="Stempel Bintang">⭐</button>
+            <button id="btn-tool-eraser" class="tool-btn" type="button" title="Penghapus">🧽</button>
+            <button id="btn-brush-size" class="tool-btn" type="button" title="Ukuran Kuas">
+              <span id="brush-size-dot" class="size-dot md"></span>
+            </button>
+            <button id="btn-clear-canvas" class="tool-btn tool-danger" type="button" title="Bersihkan">🗑️</button>
+          </div>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="draw-canvas" width="900" height="520" aria-label="Kanvas menggambar"></canvas>
+        </div>
+        <p class="draw-hint">Gambar pakai jari atau mouse. Ketuk tombol ⭐ untuk menempel stempel bintang!</p>
+      </div>
+    </section>
+
+    <!-- STICKER BOOK VIEW -->
+    <section id="view-stickers" class="view" aria-label="Buku Stiker Prestasi">
+      <div class="activity-topbar">
+        <button id="btn-back-from-stickers" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2>Buku Stiker Hebat</h2>
+        </div>
+        <div class="stat-pill star-pill">
+          <span aria-hidden="true">🌟</span>
+          <span id="sticker-star-total">0</span>
+        </div>
+      </div>
+
+      <div class="sticker-summary">
+        <p>Kumpulkan bintang dari kuis untuk membuka semua stiker lucu!</p>
+      </div>
+      <div id="sticker-grid" class="sticker-grid"></div>
+    </section>
+  </main>
+
+  <!-- PARENT GATE MODAL -->
+  <div id="modal-gate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-gate" type="button" aria-label="Tutup">✕</button>
+      <div class="modal-icon" aria-hidden="true">👨‍👩‍👧</div>
+      <h2 id="gate-title">Area Orang Tua</h2>
+      <p class="modal-desc">Jawab hitungan sederhana ini untuk masuk ke pengaturan.</p>
+      <div class="gate-question" id="gate-question">3 + 4 = ?</div>
+      <input id="gate-input" class="gate-input" type="number" inputmode="numeric" placeholder="Tulis jawaban" autocomplete="off" />
+      <p id="gate-error" class="gate-error hidden">Jawaban belum tepat, coba lagi ya.</p>
+      <button id="btn-submit-gate" class="btn-tactile btn-teal btn-full" type="button">Masuk</button>
+    </div>
+  </div>
+
+  <!-- PARENT DASHBOARD MODAL -->
+  <div id="modal-parent" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="parent-title">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" id="btn-close-parent" type="button" aria-label="Tutup">✕</button>
+      <h2 id="parent-title">Pengaturan Orang Tua</h2>
+      <p class="modal-desc">Pantau progres belajar si kecil dan atur waktu layar dengan nyaman.</p>
+
+      <div class="parent-stats">
+        <div class="p-stat">
+          <span class="p-stat-val" id="p-total-stars">0</span>
+          <span class="p-stat-lbl">Total Bintang</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="p-quizzes-done">0</span>
+          <span class="p-stat-lbl">Kuis Selesai</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="p-screen-time">0 mnt</span>
+          <span class="p-stat-lbl">Waktu Sesi Ini</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-child-name">Nama Panggilan Anak</label>
+        <input id="input-child-name" class="text-input" type="text" maxlength="20" placeholder="Contoh: Rafa, Alya, Bima" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="select-timer">Pengingat Istirahat Mata</label>
+          <select id="select-timer" class="text-input">
+            <option value="0">Tidak Aktif</option>
+            <option value="10">Setiap 10 Menit</option>
+            <option value="15" selected>Setiap 15 Menit</option>
+            <option value="20">Setiap 20 Menit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="toggle-sfx">Efek Suara & Ucapan</label>
+          <button id="btn-toggle-sfx-parent" class="btn-tactile btn-cream btn-full" type="button">Suara: Aktif</button>
+        </div>
+      </div>
+
+      <div class="parent-actions">
+        <button id="btn-save-parent" class="btn-tactile btn-teal" type="button">Simpan Pengaturan</button>
+        <button id="btn-reset-progress" class="btn-tactile btn-coral-outline" type="button">Reset Progres</button>
+      </div>
+      <p class="license-note">Lisensi Produk Digital Personal • EsjeKids Edukasi</p>
+    </div>
+  </div>
+
+  <!-- BREAK REMINDER MODAL -->
+  <div id="modal-break" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="break-title">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">👀</div>
+      <h2 id="break-title">Waktunya Istirahat Mata!</h2>
+      <p class="modal-desc">Hebat sudah belajar hari ini! Yuk lihat ke luar jendela dan minum air sebentar bersama Ayah/Bunda.</p>
+      <button id="btn-dismiss-break" class="btn-tactile btn-amber btn-full" type="button">Lanjut Nanti / Mengerti</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span>EsjeKids — Belajar Sambil Bermain untuk Usia 4 Tahun</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

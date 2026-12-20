@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EsjeKids — Dunia Belajar Anak Usia 4 Tahun</title>
+  <meta name="description" content="EsjeKids adalah aplikasi web edukasi interaktif untuk anak usia 4 tahun: Huruf A-Z, Angka 1-10, Warna, Bentuk, Hewan, Hijaiyah, Bahasa Inggris Dasar, Puzzle Mencocokkan, dan Papan Gambar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
+  <style>
+:root {
+  --bg-cream: #fff8ee;
+  --bg-cream-deep: #ffefd9;
+  --surface: #ffffff;
+  --ink: #3b2f2f;
+  --ink-soft: #6f5d57;
+
+  --amber: #f59e0b;
+  --amber-dark: #c97604;
+  --amber-soft: #fef3c7;
+
+  --teal: #14b8a6;
+  --teal-dark: #0f766e;
+  --teal-soft: #ccfbf1;
+
+  --coral: #f43f5e;
+  --coral-dark: #be123c;
+  --coral-soft: #ffe4e6;
+
+  --blue: #3b82f6;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #dbeafe;
+
+  --green: #22c55e;
+  --green-dark: #15803d;
+  --green-soft: #dcfce7;
+
+  --berry: #ec4899;
+  --berry-dark: #be185d;
+  --berry-soft: #fce7f3;
+
+  --shadow-soft: 0 12px 28px rgba(82, 54, 34, 0.09);
+  --shadow-card: 0 8px 0 rgba(82, 54, 34, 0.08), 0 16px 28px rgba(82, 54, 34, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  --font-display: "Fredoka", "Nunito", "Rounded Mplus 1c", system-ui, sans-serif;
+  --font-body: "Nunito", "Fredoka", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(254, 243, 199, 0.9), transparent 38%),
+    radial-gradient(circle at 90% 12%, rgba(204, 251, 241, 0.85), transparent 36%),
+    radial-gradient(circle at 80% 88%, rgba(255, 228, 230, 0.85), transparent 40%),
+    linear-gradient(180deg, var(--bg-cream) 0%, #fff4e4 100%);
+  line-height: 1.5;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Soft decorative organic blobs */
+.bg-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.45;
+  filter: blur(2px);
+}
+
+.blob-1 {
+  width: 240px;
+  height: 240px;
+  background: #fde68a;
+  top: -80px;
+  right: 12%;
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 190px;
+  height: 190px;
+  background: #a7f3d0;
+  bottom: 8%;
+  left: -60px;
+  animation: floatSlow 11s ease-in-out infinite reverse;
+}
+
+.blob-3 {
+  width: 150px;
+  height: 150px;
+  background: #fecdd3;
+  bottom: -40px;
+  right: 6%;
+  animation: floatSlow 10s ease-in-out infinite 1s;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(16px) scale(1.04); }
+}
+
+/* Confetti Layer */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1200;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  animation: confettiFall 1.6s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(88vh) rotate(720deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 248, 238, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 0 0 24px 24px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 2px solid #f7e6cf;
+  border-radius: var(--radius-pill);
+  padding: 8px 18px 8px 12px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #ead5b9, 0 8px 18px rgba(82, 54, 34, 0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.brand-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #ead5b9;
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--amber-soft);
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #fde68a;
+  background: var(--amber-soft);
+  color: #92400e;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #f5d07a;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.stat-pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #f5d07a;
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #f2e0c9;
+  background: var(--surface);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #e6cfb3;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #e6cfb3;
+}
+
+.parent-btn {
+  background: #fdf6ec;
+}
+
+/* Main container */
+.app-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 20px 36px;
+  flex: 1;
+}
+
+.view {
+  display: none;
+  animation: viewFade 0.28s ease;
+}
+
+.view-active {
+  display: block;
+}
+
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tactile buttons */
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px 26px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.btn-tactile:hover {
+  filter: brightness(1.03);
+}
+
+.btn-tactile:active {
+  transform: translateY(4px);
+}
+
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 0.98rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--amber-dark);
+}
+.btn-amber:active { box-shadow: 0 2px 0 var(--amber-dark); }
+
+.btn-teal {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--teal-dark);
+}
+.btn-teal:active { box-shadow: 0 2px 0 var(--teal-dark); }
+
+.btn-green {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--green-dark);
+}
+.btn-green:active { box-shadow: 0 2px 0 var(--green-dark); }
+
+.btn-cream {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid #f0dcc3;
+  box-shadow: 0 5px 0 #e3cbb0;
+}
+.btn-cream:active { box-shadow: 0 1px 0 #e3cbb0; }
+
+.btn-coral-outline {
+  background: var(--coral-soft);
+  color: var(--coral-dark);
+  border: 2px solid #fecdd3;
+  box-shadow: 0 5px 0 #fda4af;
+}
+.btn-coral-outline:active { box-shadow: 0 1px 0 #fda4af; }
+
+/* Hero Card */
+.hero-card {
+  background: linear-gradient(135deg, #fffdf9 0%, #fff1d8 100%);
+  border: 2px solid #f7e3c4;
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 28px;
+}
+
+.hero-greeting h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin-bottom: 20px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-mascot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.mascot-circle {
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fde68a 0%, #fbbf24 100%);
+  border: 6px solid #fff;
+  box-shadow: 0 12px 24px rgba(217, 119, 6, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mascotBob 3.2s ease-in-out infinite;
+}
+
+.mascot-emoji {
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.mascot-speech {
+  margin-top: 10px;
+  background: var(--surface);
+  border: 2px solid #f5dfc1;
+  border-radius: var(--radius-pill);
+  padding: 6px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--ink);
+  box-shadow: 0 4px 10px rgba(82, 54, 34, 0.08);
+}
+
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* Section heading */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.section-heading h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.section-tag {
+  background: var(--surface);
+  border: 2px solid #f3dfc6;
+  color: var(--ink-soft);
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+/* Module Grid */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.module-card {
+  position: relative;
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 26px 20px 22px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+}
+
+.module-card:active {
+  transform: translateY(4px);
+}
+
+.module-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badge-free {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--berry-dark);
+}
+
+.module-icon {
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.module-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.module-card p {
+  font-size: 0.95rem;
+  font-weight: 700;
+  opacity: 0.94;
+}
+
+.card-coral {
+  background: linear-gradient(155deg, #fb7185 0%, #f43f5e 100%);
+  box-shadow: 0 8px 0 #be123c, 0 14px 24px rgba(244, 63, 94, 0.22);
+}
+.card-coral:active { box-shadow: 0 3px 0 #be123c; }
+
+.card-teal {
+  background: linear-gradient(155deg, #2dd4bf 0%, #0d9488 100%);
+  box-shadow: 0 8px 0 #115e59, 0 14px 24px rgba(13, 148, 136, 0.22);
+}
+.card-teal:active { box-shadow: 0 3px 0 #115e59; }
+
+.card-amber {
+  background: linear-gradient(155deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 8px 0 #b45309, 0 14px 24px rgba(245, 158, 11, 0.25);
+}
+.card-amber:active { box-shadow: 0 3px 0 #b45309; }
+
+.card-blue {
+  background: linear-gradient(155deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 8px 0 #1d4ed8, 0 14px 24px rgba(59, 130, 246, 0.22);
+}
+.card-blue:active { box-shadow: 0 3px 0 #1d4ed8; }
+
+.card-green {
+  background: linear-gradient(155deg, #4ade80 0%, #16a34a 100%);
+  box-shadow: 0 8px 0 #15803d, 0 14px 24px rgba(22, 163, 74, 0.22);
+}
+.card-green:active { box-shadow: 0 3px 0 #15803d; }
+
+.card-berry {
+  background: linear-gradient(155deg, #f472b6 0%, #db2777 100%);
+  box-shadow: 0 8px 0 #9d174d, 0 14px 24px rgba(219, 39, 119, 0.22);
+}
+.card-berry:active { box-shadow: 0 3px 0 #9d174d; }
+
+.card-emerald {
+  background: linear-gradient(155deg, #34d399 0%, #059669 100%);
+  box-shadow: 0 8px 0 #065f46, 0 14px 24px rgba(5, 150, 105, 0.22);
+}
+.card-emerald:active { box-shadow: 0 3px 0 #065f46; }
+
+.card-sky {
+  background: linear-gradient(155deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow: 0 8px 0 #075985, 0 14px 24px rgba(2, 132, 199, 0.22);
+}
+.card-sky:active { box-shadow: 0 3px 0 #075985; }
+
+.card-orange {
+  background: linear-gradient(155deg, #fb923c 0%, #ea580c 100%);
+  box-shadow: 0 8px 0 #9a3412, 0 14px 24px rgba(234, 88, 12, 0.22);
+}
+.card-orange:active { box-shadow: 0 3px 0 #9a3412; }
+
+.badge-game {
+  background: rgba(255, 255, 255, 0.92);
+  color: #9a3412;
+}
+
+.icon-arabic,
+.arabic-glyph {
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+  direction: rtl;
+}
+
+.arabic-glyph-lg {
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+  font-size: clamp(5rem, 13vw, 7.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  direction: rtl;
+  color: #059669;
+  margin-bottom: 4px;
+}
+
+.english-pronounce-tag {
+  margin-top: 8px;
+  display: inline-block;
+  background: #e0f2fe;
+  color: #075985;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+/* Puzzle Matching Game */
+.puzzle-status-bar {
+  max-width: 760px;
+  margin: 0 auto 20px;
+  background: var(--surface);
+  border: 2px solid #f5e2c9;
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.puzzle-stat {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.puzzle-stat strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.puzzle-level-switch {
+  display: inline-flex;
+  background: #f5e6d2;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  gap: 4px;
+}
+
+.puzzle-board {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  perspective: 900px;
+}
+
+.puzzle-board.level-easy {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.puzzle-board.level-medium {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.puzzle-card {
+  aspect-ratio: 1 / 1.08;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 24px;
+}
+
+.puzzle-card.flipped,
+.puzzle-card.matched {
+  transform: rotateY(180deg);
+}
+
+.puzzle-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  user-select: none;
+}
+
+.puzzle-front {
+  background: linear-gradient(155deg, #fb923c 0%, #f59e0b 100%);
+  border: 3px solid #fff3d6;
+  box-shadow: 0 7px 0 #c2410c, 0 12px 18px rgba(194, 65, 12, 0.18);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.puzzle-back {
+  background: var(--surface);
+  border: 3px solid #f5dfc1;
+  box-shadow: 0 7px 0 #e5cdb0;
+  transform: rotateY(180deg);
+}
+
+.puzzle-card.matched .puzzle-back {
+  background: var(--green-soft);
+  border-color: var(--green);
+  box-shadow: 0 7px 0 #86efac;
+  animation: popBounce 0.35s ease;
+}
+
+.puzzle-emoji {
+  font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.puzzle-label {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Activity View Topbar */
+.activity-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.activity-title-wrap h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: #f5e6d2;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  gap: 4px;
+}
+
+.mode-tab {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mode-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(82, 54, 34, 0.12);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Learn Stage */
+.learn-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.nav-arrow {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid #f0dac0;
+  background: var(--surface);
+  font-size: 1.5rem;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #e2c8a9;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nav-arrow:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #e2c8a9;
+}
+
+.learn-card {
+  width: 100%;
+  max-width: 560px;
+  min-height: 310px;
+  background: var(--surface);
+  border: 3px solid #f5e2c9;
+  border-radius: 34px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.learn-card:active {
+  transform: scale(0.985);
+}
+
+.learn-big-letter {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 11vw, 6.2rem);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.learn-emoji {
+  font-size: clamp(3.8rem, 9vw, 5.2rem);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.learn-word {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.learn-sub {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.learn-sound-tag {
+  margin-top: 12px;
+  background: var(--amber-soft);
+  color: #92400e;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Color swatch */
+.color-swatch-lg {
+  width: 144px;
+  height: 144px;
+  border-radius: 36px;
+  border: 6px solid #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+  margin-bottom: 14px;
+}
+
+/* Interactive counting dots */
+.count-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 8px;
+  max-width: 400px;
+}
+
+.count-item {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff7eb;
+  border: 2px solid #f5dfc1;
+  font-size: 1.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.count-item.counted {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  transform: scale(1.1);
+}
+
+.count-item .count-num {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.learn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.item-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.strip-btn {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 2px solid #f0dcc3;
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 0 #e4ccb0;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.strip-btn.active {
+  background: var(--amber);
+  color: #fff;
+  border-color: var(--amber-dark);
+  box-shadow: 0 3px 0 var(--amber-dark);
+}
+
+/* Quiz Panel */
+.quiz-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 720px;
+  margin: 0 auto 14px;
+}
+
+.quiz-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.quiz-dot {
+  width: 24px;
+  height: 12px;
+  border-radius: 999px;
+  background: #edd9c1;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.quiz-dot.done {
+  background: var(--green);
+}
+
+.quiz-dot.current {
+  background: var(--amber);
+  width: 34px;
+}
+
+.quiz-score-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #92400e;
+}
+
+.quiz-prompt-card {
+  max-width: 720px;
+  margin: 0 auto 20px;
+  background: var(--surface);
+  border: 3px solid #f5e2c9;
+  border-radius: var(--radius-xl);
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.quiz-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.quiz-visual {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+  font-size: 2.3rem;
+}
+
+.quiz-options {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.quiz-opt {
+  min-height: 128px;
+  border: 3px solid #f3dfc6;
+  border-radius: 26px;
+  background: var(--surface);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 7px 0 #e5cdb0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.quiz-opt:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #e5cdb0;
+}
+
+.quiz-opt.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green-dark);
+  box-shadow: 0 7px 0 #86efac;
+  animation: popBounce 0.35s ease;
+}
+
+.quiz-opt.wrong {
+  background: var(--coral-soft);
+  border-color: var(--coral);
+  color: var(--coral-dark);
+  box-shadow: 0 7px 0 #fda4af;
+  animation: shakeX 0.32s ease;
+}
+
+@keyframes popBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.quiz-feedback {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  min-height: 36px;
+  margin-top: 16px;
+}
+
+.quiz-complete-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #fffdf9 0%, #fef3c7 100%);
+  border: 3px solid #fcd34d;
+  border-radius: 30px;
+  padding: 34px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.quiz-complete-card h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 8px 0;
+}
+
+.quiz-complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Drawing Board */
+.draw-workspace {
+  background: var(--surface);
+  border: 3px solid #f5e2c9;
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.draw-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palette-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.palette-swatch.active {
+  transform: scale(1.18);
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.tool-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 2px solid #f0dcc3;
+  background: #fff9f0;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 #e4ccb0;
+}
+
+.tool-btn.active {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  box-shadow: 0 3px 0 var(--amber-dark);
+}
+
+.tool-danger {
+  background: var(--coral-soft);
+  border-color: #fecdd3;
+}
+
+.size-dot {
+  display: block;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.size-dot.sm { width: 8px; height: 8px; }
+.size-dot.md { width: 15px; height: 15px; }
+.size-dot.lg { width: 23px; height: 23px; }
+
+.canvas-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px dashed #e9d2b5;
+  background: #fff;
+  touch-action: none;
+}
+
+#draw-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.draw-hint {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Sticker Book */
+.sticker-summary {
+  text-align: center;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.sticker-card {
+  background: var(--surface);
+  border: 3px solid #f5e2c9;
+  border-radius: 26px;
+  padding: 20px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease;
+}
+
+.sticker-card.unlocked {
+  background: linear-gradient(155deg, #ffffff 0%, #fef9e7 100%);
+  border-color: #fcd34d;
+}
+
+.sticker-card.locked {
+  opacity: 0.62;
+  filter: grayscale(0.8);
+}
+
+.sticker-emoji {
+  font-size: 3.4rem;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.sticker-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.sticker-req {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(59, 47, 47, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border-radius: 30px;
+  border: 3px solid #f5e2c9;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(45, 30, 18, 0.25);
+  animation: popBounce 0.25s ease;
+}
+
+.modal-wide {
+  max-width: 560px;
+  text-align: left;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f5e9da;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-icon {
+  font-size: 3.2rem;
+  margin-bottom: 6px;
+}
+
+.modal-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  margin-bottom: 6px;
+}
+
+.modal-desc {
+  color: var(--ink-soft);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.gate-question {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  background: var(--amber-soft);
+  border-radius: 18px;
+  padding: 12px;
+  margin-bottom: 14px;
+  color: #92400e;
+}
+
+.gate-input,
+.text-input {
+  width: 100%;
+  border: 2px solid #ecd5b8;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fffdf9;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.gate-input {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.gate-input:focus,
+.text-input:focus {
+  border-color: var(--teal);
+}
+
+.gate-error {
+  color: var(--coral-dark);
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.parent-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.p-stat {
+  background: #fff6e9;
+  border: 2px solid #f4dfc4;
+  border-radius: 18px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.p-stat-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.p-stat-lbl {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.parent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.license-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Footer */
+.app-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 12px 16px 24px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 24px 20px;
+  }
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sticker-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .app-header {
+    padding: 12px 14px 8px;
+  }
+  .brand-text {
+    font-size: 1.05rem;
+  }
+  .app-main {
+    padding: 8px 14px 28px;
+  }
+  .module-grid {
+    gap: 12px;
+  }
+  .module-card {
+    padding: 20px 12px 18px;
+  }
+  .module-icon {
+    width: 68px;
+    height: 68px;
+    font-size: 1.6rem;
+  }
+  .learn-stage {
+    gap: 8px;
+  }
+  .nav-arrow {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+  .quiz-options {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .quiz-opt {
+    min-height: 112px;
+    font-size: 1.2rem;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .parent-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .activity-topbar {
+    justify-content: center;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Background organic accents -->
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btn-home" class="brand-btn" type="button" aria-label="Kembali ke beranda">
+        <span class="brand-icon" aria-hidden="true">⭐</span>
+        <span class="brand-text">EsjeKids</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <button id="btn-stars" class="stat-pill star-pill" type="button" title="Lihat Koleksi Stiker">
+        <span aria-hidden="true">🌟</span>
+        <span id="star-count">0</span>
+      </button>
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Atur suara" title="Suara Aktif">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+      </button>
+      <button id="btn-parent" class="icon-btn parent-btn" type="button" aria-label="Mode Orang Tua" title="Mode Orang Tua">
+        <span aria-hidden="true">🔒</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="app-main">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view view-active" aria-label="Beranda Belajar">
+      <div class="hero-card">
+        <div class="hero-greeting">
+          <h1 id="greeting-title">Halo, Adik Hebat! 👋</h1>
+          <p class="hero-subtitle">Ayo pilih permainan seru hari ini. Dapatkan bintang di setiap tantangan!</p>
+          <div class="hero-actions">
+            <button id="btn-quick-play" class="btn-tactile btn-amber" type="button">
+              <span aria-hidden="true">▶️</span> Main Sekarang
+            </button>
+            <button id="btn-sticker-book" class="btn-tactile btn-cream" type="button">
+              <span aria-hidden="true">🏆</span> Buku Stiker
+            </button>
+          </div>
+        </div>
+        <div class="hero-mascot" aria-hidden="true">
+          <div class="mascot-circle">
+            <span class="mascot-emoji">🦁</span>
+          </div>
+          <div class="mascot-speech" id="mascot-speech">Siap belajar?</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Pilih Dunia Belajar</h2>
+        <span class="section-tag">9 Aktivitas Seru</span>
+      </div>
+
+      <div class="module-grid" role="list">
+        <button class="module-card card-coral" data-module="huruf" type="button" role="listitem" id="mod-huruf">
+          <div class="module-badge" id="badge-huruf">0/5</div>
+          <div class="module-icon" aria-hidden="true">ABC</div>
+          <h3>Huruf A–Z</h3>
+          <p>Kenal huruf & suara kata</p>
+        </button>
+
+        <button class="module-card card-teal" data-module="angka" type="button" role="listitem" id="mod-angka">
+          <div class="module-badge" id="badge-angka">0/5</div>
+          <div class="module-icon" aria-hidden="true">123</div>
+          <h3>Angka 1–10</h3>
+          <p>Hitung benda satu per satu</p>
+        </button>
+
+        <button class="module-card card-amber" data-module="warna" type="button" role="listitem" id="mod-warna">
+          <div class="module-badge" id="badge-warna">0/5</div>
+          <div class="module-icon" aria-hidden="true">🎨</div>
+          <h3>Warna Ceria</h3>
+          <p>Kenal 8 warna dasar</p>
+        </button>
+
+        <button class="module-card card-blue" data-module="bentuk" type="button" role="listitem" id="mod-bentuk">
+          <div class="module-badge" id="badge-bentuk">0/5</div>
+          <div class="module-icon" aria-hidden="true">🔺</div>
+          <h3>Bentuk Seru</h3>
+          <p>Lingkaran, segitiga & lainnya</p>
+        </button>
+
+        <button class="module-card card-green" data-module="hewan" type="button" role="listitem" id="mod-hewan">
+          <div class="module-badge" id="badge-hewan">0/5</div>
+          <div class="module-icon" aria-hidden="true">🐘</div>
+          <h3>Dunia Hewan</h3>
+          <p>Tebak nama & suara hewan</p>
+        </button>
+
+        <button class="module-card card-emerald" data-module="hijaiyah" type="button" role="listitem" id="mod-hijaiyah">
+          <div class="module-badge" id="badge-hijaiyah">0/5</div>
+          <div class="module-icon icon-arabic" aria-hidden="true">ا ب</div>
+          <h3>Hijaiyah</h3>
+          <p>Kenal huruf Alif sampai Ya</p>
+        </button>
+
+        <button class="module-card card-sky" data-module="inggris" type="button" role="listitem" id="mod-inggris">
+          <div class="module-badge" id="badge-inggris">0/5</div>
+          <div class="module-icon" aria-hidden="true">🇬🇧</div>
+          <h3>Bahasa Inggris</h3>
+          <p>Kosakata dasar sehari-hari</p>
+        </button>
+
+        <button class="module-card card-orange" data-module="puzzle" type="button" role="listitem" id="mod-puzzle">
+          <div class="module-badge badge-game" id="badge-puzzle">Game</div>
+          <div class="module-icon" aria-hidden="true">🧩</div>
+          <h3>Puzzle Pasangan</h3>
+          <p>Cocokkan kartu gambar sama</p>
+        </button>
+
+        <button class="module-card card-berry" data-module="gambar" type="button" role="listitem" id="mod-gambar">
+          <div class="module-badge badge-free">Bebas</div>
+          <div class="module-icon" aria-hidden="true">🖍️</div>
+          <h3>Papan Gambar</h3>
+          <p>Coret-coret & simpan karya</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACTIVITY VIEW (Huruf, Angka, Warna, Bentuk, Hewan) -->
+    <section id="view-activity" class="view" aria-label="Area Belajar">
+      <div class="activity-topbar">
+        <button id="btn-back-home" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2 id="activity-title">Huruf A–Z</h2>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Mode aktivitas">
+          <button id="tab-learn" class="mode-tab active" type="button" role="tab" aria-selected="true">Belajar</button>
+          <button id="tab-quiz" class="mode-tab" type="button" role="tab" aria-selected="false">Main Kuis</button>
+        </div>
+      </div>
+
+      <!-- Learn Panel -->
+      <div id="panel-learn" class="activity-panel">
+        <div class="learn-stage">
+          <button id="btn-prev-item" class="nav-arrow" type="button" aria-label="Sebelumnya">◀</button>
+          <div id="learn-card" class="learn-card" role="button" tabindex="0" aria-label="Ketuk untuk mendengar suara">
+            <!-- Populated dynamically -->
+          </div>
+          <button id="btn-next-item" class="nav-arrow" type="button" aria-label="Berikutnya">▶</button>
+        </div>
+        <div class="learn-actions">
+          <button id="btn-speak-item" class="btn-tactile btn-teal" type="button">
+            <span aria-hidden="true">🔊</span> Dengarkan Suara
+          </button>
+          <button id="btn-start-quiz-from-learn" class="btn-tactile btn-amber" type="button">
+            <span aria-hidden="true">🎯</span> Coba Kuis!
+          </button>
+        </div>
+        <div id="learn-strip" class="item-strip" aria-label="Daftar pilihan"></div>
+      </div>
+
+      <!-- Quiz Panel -->
+      <div id="panel-quiz" class="activity-panel hidden">
+        <div class="quiz-progress-row">
+          <div class="quiz-dots" id="quiz-dots" aria-label="Progres kuis"></div>
+          <span class="quiz-score-label" id="quiz-score-label">Bintang: 0</span>
+        </div>
+        <div class="quiz-prompt-card">
+          <p class="quiz-question" id="quiz-question">Mana huruf A?</p>
+          <button id="btn-repeat-question" class="btn-tactile btn-cream btn-sm" type="button">
+            <span aria-hidden="true">🔊</span> Ulangi Soal
+          </button>
+        </div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PUZZLE MATCHING VIEW -->
+    <section id="view-puzzle" class="view" aria-label="Puzzle Mencocokkan Kartu">
+      <div class="activity-topbar">
+        <button id="btn-back-from-puzzle" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2>Puzzle Pasangan</h2>
+        </div>
+        <button id="btn-restart-puzzle" class="btn-tactile btn-amber btn-sm" type="button">
+          <span aria-hidden="true">🔄</span> Acak Ulang
+        </button>
+      </div>
+
+      <div class="puzzle-status-bar">
+        <div class="puzzle-stat">Pasangan: <strong id="puzzle-pairs">0/6</strong></div>
+        <div class="puzzle-stat">Langkah: <strong id="puzzle-moves">0</strong></div>
+        <div class="puzzle-level-switch" role="group" aria-label="Pilih tingkat kesulitan">
+          <button id="btn-puzzle-easy" class="mode-tab active" type="button">Mudah (4)</button>
+          <button id="btn-puzzle-medium" class="mode-tab" type="button">Seru (6)</button>
+        </div>
+      </div>
+
+      <div id="puzzle-board" class="puzzle-board level-easy" aria-label="Papan kartu puzzle"></div>
+      <div id="puzzle-feedback" class="quiz-feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- DRAWING BOARD VIEW -->
+    <section id="view-draw" class="view" aria-label="Papan Gambar Bebas">
+      <div class="activity-topbar">
+        <button id="btn-back-from-draw" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2>Papan Gambar Bebas</h2>
+        </div>
+        <button id="btn-save-drawing" class="btn-tactile btn-green btn-sm" type="button">
+          <span aria-hidden="true">💾</span> Simpan
+        </button>
+      </div>
+
+      <div class="draw-workspace">
+        <div class="draw-toolbar">
+          <div class="color-palette" id="color-palette" aria-label="Pilihan warna kuas"></div>
+          <div class="tool-group">
+            <button id="btn-tool-brush" class="tool-btn active" type="button" title="Kuas">🖌️</button>
+            <button id="btn-tool-stamp" class="tool-btn" type="button" title="Stempel Bintang">⭐</button>
+            <button id="btn-tool-eraser" class="tool-btn" type="button" title="Penghapus">🧽</button>
+            <button id="btn-brush-size" class="tool-btn" type="button" title="Ukuran Kuas">
+              <span id="brush-size-dot" class="size-dot md"></span>
+            </button>
+            <button id="btn-clear-canvas" class="tool-btn tool-danger" type="button" title="Bersihkan">🗑️</button>
+          </div>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="draw-canvas" width="900" height="520" aria-label="Kanvas menggambar"></canvas>
+        </div>
+        <p class="draw-hint">Gambar pakai jari atau mouse. Ketuk tombol ⭐ untuk menempel stempel bintang!</p>
+      </div>
+    </section>
+
+    <!-- STICKER BOOK VIEW -->
+    <section id="view-stickers" class="view" aria-label="Buku Stiker Prestasi">
+      <div class="activity-topbar">
+        <button id="btn-back-from-stickers" class="btn-tactile btn-cream btn-sm" type="button">
+          <span aria-hidden="true">⬅️</span> Kembali
+        </button>
+        <div class="activity-title-wrap">
+          <h2>Buku Stiker Hebat</h2>
+        </div>
+        <div class="stat-pill star-pill">
+          <span aria-hidden="true">🌟</span>
+          <span id="sticker-star-total">0</span>
+        </div>
+      </div>
+
+      <div class="sticker-summary">
+        <p>Kumpulkan bintang dari kuis untuk membuka semua stiker lucu!</p>
+      </div>
+      <div id="sticker-grid" class="sticker-grid"></div>
+    </section>
+  </main>
+
+  <!-- PARENT GATE MODAL -->
+  <div id="modal-gate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-gate" type="button" aria-label="Tutup">✕</button>
+      <div class="modal-icon" aria-hidden="true">👨‍👩‍👧</div>
+      <h2 id="gate-title">Area Orang Tua</h2>
+      <p class="modal-desc">Jawab hitungan sederhana ini untuk masuk ke pengaturan.</p>
+      <div class="gate-question" id="gate-question">3 + 4 = ?</div>
+      <input id="gate-input" class="gate-input" type="number" inputmode="numeric" placeholder="Tulis jawaban" autocomplete="off" />
+      <p id="gate-error" class="gate-error hidden">Jawaban belum tepat, coba lagi ya.</p>
+      <button id="btn-submit-gate" class="btn-tactile btn-teal btn-full" type="button">Masuk</button>
+    </div>
+  </div>
+
+  <!-- PARENT DASHBOARD MODAL -->
+  <div id="modal-parent" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="parent-title">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" id="btn-close-parent" type="button" aria-label="Tutup">✕</button>
+      <h2 id="parent-title">Pengaturan Orang Tua</h2>
+      <p class="modal-desc">Pantau progres belajar si kecil dan atur waktu layar dengan nyaman.</p>
+
+      <div class="parent-stats">
+        <div class="p-stat">
+          <span class="p-stat-val" id="p-total-stars">0</span>
+          <span class="p-stat-lbl">Total Bintang</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="p-quizzes-done">0</span>
+          <span class="p-stat-lbl">Kuis Selesai</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="p-screen-time">0 mnt</span>
+          <span class="p-stat-lbl">Waktu Sesi Ini</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-child-name">Nama Panggilan Anak</label>
+        <input id="input-child-name" class="text-input" type="text" maxlength="20" placeholder="Contoh: Rafa, Alya, Bima" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="select-timer">Pengingat Istirahat Mata</label>
+          <select id="select-timer" class="text-input">
+            <option value="0">Tidak Aktif</option>
+            <option value="10">Setiap 10 Menit</option>
+            <option value="15" selected>Setiap 15 Menit</option>
+            <option value="20">Setiap 20 Menit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="toggle-sfx">Efek Suara & Ucapan</label>
+          <button id="btn-toggle-sfx-parent" class="btn-tactile btn-cream btn-full" type="button">Suara: Aktif</button>
+        </div>
+      </div>
+
+      <div class="parent-actions">
+        <button id="btn-save-parent" class="btn-tactile btn-teal" type="button">Simpan Pengaturan</button>
+        <button id="btn-reset-progress" class="btn-tactile btn-coral-outline" type="button">Reset Progres</button>
+      </div>
+      <p class="license-note">Lisensi Produk Digital Personal • EsjeKids Edukasi</p>
+    </div>
+  </div>
+
+  <!-- BREAK REMINDER MODAL -->
+  <div id="modal-break" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="break-title">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">👀</div>
+      <h2 id="break-title">Waktunya Istirahat Mata!</h2>
+      <p class="modal-desc">Hebat sudah belajar hari ini! Yuk lihat ke luar jendela dan minum air sebentar bersama Ayah/Bunda.</p>
+      <button id="btn-dismiss-break" class="btn-tactile btn-amber btn-full" type="button">Lanjut Nanti / Mengerti</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <span>EsjeKids — Belajar Sambil Bermain untuk Usia 4 Tahun</span>
+  </footer>
+
+  <script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "esjekids_v1_state";
+
+  // ====== CURRICULUM DATA ======
+  const DATA = {
+    huruf: [
+      { key: "A", lower: "a", word: "Apel", emoji: "🍎", color: "#ef4444" },
+      { key: "B", lower: "b", word: "Bola", emoji: "⚽", color: "#3b82f6" },
+      { key: "C", lower: "c", word: "Cerita", emoji: "📖", color: "#f59e0b" },
+      { key: "D", lower: "d", word: "Domba", emoji: "🐑", color: "#14b8a6" },
+      { key: "E", lower: "e", word: "Elang", emoji: "🦅", color: "#8b5cf6" },
+      { key: "F", lower: "f", word: "Foto", emoji: "📷", color: "#ec4899" },
+      { key: "G", lower: "g", word: "Gajah", emoji: "🐘", color: "#64748b" },
+      { key: "H", lower: "h", word: "Harimau", emoji: "🐯", color: "#f97316" },
+      { key: "I", lower: "i", word: "Ikan", emoji: "🐟", color: "#0ea5e9" },
+      { key: "J", lower: "j", word: "Jeruk", emoji: "🍊", color: "#f97316" },
+      { key: "K", lower: "k", word: "Kucing", emoji: "🐱", color: "#d97706" },
+      { key: "L", lower: "l", word: "Lampu", emoji: "💡", color: "#eab308" },
+      { key: "M", lower: "m", word: "Mobil", emoji: "🚗", color: "#ef4444" },
+      { key: "N", lower: "n", word: "Nanas", emoji: "🍍", color: "#eab308" },
+      { key: "O", lower: "o", word: "Obat", emoji: "💊", color: "#10b981" },
+      { key: "P", lower: "p", word: "Pisang", emoji: "🍌", color: "#f59e0b" },
+      { key: "Q", lower: "q", word: "Quran", emoji: "📗", color: "#16a34a" },
+      { key: "R", lower: "r", word: "Roti", emoji: "🍞", color: "#b45309" },
+      { key: "S", lower: "s", word: "Sapi", emoji: "🐮", color: "#0d9488" },
+      { key: "T", lower: "t", word: "Topi", emoji: "🧢", color: "#2563eb" },
+      { key: "U", lower: "u", word: "Ular", emoji: "🐍", color: "#22c55e" },
+      { key: "V", lower: "v", word: "Vas", emoji: "🏺", color: "#db2777" },
+      { key: "W", lower: "w", word: "Wortel", emoji: "🥕", color: "#ea580c" },
+      { key: "X", lower: "x", word: "Xilofon", emoji: "🎶", color: "#8b5cf6" },
+      { key: "Y", lower: "y", word: "Yoyo", emoji: "🪀", color: "#e11d48" },
+      { key: "Z", lower: "z", word: "Zebra", emoji: "🦓", color: "#475569" }
+    ],
+    angka: [
+      { key: "1", word: "Satu", emoji: "🍎", count: 1, color: "#ef4444" },
+      { key: "2", word: "Dua", emoji: "🍓", count: 2, color: "#f43f5e" },
+      { key: "3", word: "Tiga", emoji: "🍊", count: 3, color: "#f97316" },
+      { key: "4", word: "Empat", emoji: "🍌", count: 4, color: "#eab308" },
+      { key: "5", word: "Lima", emoji: "⭐", count: 5, color: "#f59e0b" },
+      { key: "6", word: "Enam", emoji: "🎈", count: 6, color: "#3b82f6" },
+      { key: "7", word: "Tujuh", emoji: "🦋", count: 7, color: "#14b8a6" },
+      { key: "8", word: "Delapan", emoji: "🍒", count: 8, color: "#ec4899" },
+      { key: "9", word: "Sembilan", emoji: "🌼", count: 9, color: "#84cc16" },
+      { key: "10", word: "Sepuluh", emoji: "🍪", count: 10, color: "#b45309" }
+    ],
+    warna: [
+      { key: "Merah", hex: "#ef4444", example: "Apel merah", emoji: "🍎" },
+      { key: "Biru", hex: "#3b82f6", example: "Langit biru", emoji: "🐳" },
+      { key: "Kuning", hex: "#facc15", example: "Pisang kuning", emoji: "🍌" },
+      { key: "Hijau", hex: "#22c55e", example: "Daun hijau", emoji: "🐸" },
+      { key: "Oranye", hex: "#f97316", example: "Jeruk oranye", emoji: "🍊" },
+      { key: "Ungu", hex: "#a855f7", example: "Anggur ungu", emoji: "🍇" },
+      { key: "Merah Muda", hex: "#f472b6", example: "Bunga merah muda", emoji: "🌸" },
+      { key: "Cokelat", hex: "#92400e", example: "Beruang cokelat", emoji: "🧸" }
+    ],
+    bentuk: [
+      {
+        key: "Lingkaran",
+        example: "Seperti bola dan jam dinding",
+        color: "#f43f5e",
+        svg: `<svg width="130" height="130" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#f43f5e" stroke="#be123c" stroke-width="6"/></svg>`
+      },
+      {
+        key: "Persegi",
+        example: "Punya 4 sisi sama panjang",
+        color: "#3b82f6",
+        svg: `<svg width="130" height="130" viewBox="0 0 120 120"><rect x="18" y="18" width="84" height="84" rx="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="6"/></svg>`
+      },
+      {
+        key: "Segitiga",
+        example: "Seperti atap rumah",
+        color: "#f59e0b",
+        svg: `<svg width="130" height="130" viewBox="0 0 120 120"><polygon points="60,14 106,102 14,102" fill="#f59e0b" stroke="#b45309" stroke-width="6" stroke-linejoin="round"/></svg>`
+      },
+      {
+        key: "Persegi Panjang",
+        example: "Seperti buku dan pintu",
+        color: "#14b8a6",
+        svg: `<svg width="140" height="110" viewBox="0 0 140 100"><rect x="10" y="18" width="120" height="64" rx="10" fill="#14b8a6" stroke="#0f766e" stroke-width="6"/></svg>`
+      },
+      {
+        key: "Bintang",
+        example: "Bersinar di langit malam",
+        color: "#eab308",
+        svg: `<svg width="130" height="130" viewBox="0 0 120 120"><polygon points="60,10 75,42 110,46 84,71 91,106 60,89 29,106 36,71 10,46 45,42" fill="#facc15" stroke="#ca8a04" stroke-width="5" stroke-linejoin="round"/></svg>`
+      },
+      {
+        key: "Hati",
+        example: "Simbol sayang untuk Ayah dan Bunda",
+        color: "#ec4899",
+        svg: `<svg width="130" height="130" viewBox="0 0 120 120"><path d="M60 102 C22 76 12 46 28 28 C41 13 56 22 60 32 C64 22 79 13 92 28 C108 46 98 76 60 102 Z" fill="#ec4899" stroke="#be185d" stroke-width="5" stroke-linejoin="round"/></svg>`
+      }
+    ],
+    hewan: [
+      { key: "Kucing", emoji: "🐱", sound: "Meong! Meong!", fact: "Suka bermain dan tidur siang." },
+      { key: "Anjing", emoji: "🐶", sound: "Guk! Guk!", fact: "Teman yang setia dan ceria." },
+      { key: "Sapi", emoji: "🐮", sound: "Mooo!", fact: "Menghasilkan susu segar." },
+      { key: "Bebek", emoji: "🦆", sound: "Kwek! Kwek!", fact: "Pandai berenang di air." },
+      { key: "Ayam", emoji: "🐔", sound: "Petok! Petok!", fact: "Bangun pagi-pagi sekali." },
+      { key: "Singa", emoji: "🦁", sound: "Roaaar!", fact: "Hewan gagah di padang rumput." },
+      { key: "Gajah", emoji: "🐘", sound: "Preett!", fact: "Punya belalai panjang." },
+      { key: "Katak", emoji: "🐸", sound: "Krok! Krok!", fact: "Suka melompat di dekat kolam." }
+    ],
+    hijaiyah: [
+      { key: "Alif", glyph: "ا", fatha: "أَ", read: "a" },
+      { key: "Ba", glyph: "ب", fatha: "بَ", read: "ba" },
+      { key: "Ta", glyph: "ت", fatha: "تَ", read: "ta" },
+      { key: "Tsa", glyph: "ث", fatha: "ثَ", read: "tsa" },
+      { key: "Jim", glyph: "ج", fatha: "جَ", read: "ja" },
+      { key: "Ha", glyph: "ح", fatha: "حَ", read: "ha" },
+      { key: "Kha", glyph: "خ", fatha: "خَ", read: "kha" },
+      { key: "Dal", glyph: "د", fatha: "دَ", read: "da" },
+      { key: "Dzal", glyph: "ذ", fatha: "ذَ", read: "dza" },
+      { key: "Ra", glyph: "ر", fatha: "رَ", read: "ra" },
+      { key: "Zai", glyph: "ز", fatha: "زَ", read: "za" },
+      { key: "Sin", glyph: "س", fatha: "سَ", read: "sa" },
+      { key: "Syin", glyph: "ش", fatha: "شَ", read: "sya" },
+      { key: "Shad", glyph: "ص", fatha: "صَ", read: "sha" },
+      { key: "Dhad", glyph: "ض", fatha: "ضَ", read: "dha" },
+      { key: "Tha", glyph: "ط", fatha: "طَ", read: "tha" },
+      { key: "Zha", glyph: "ظ", fatha: "ظَ", read: "zha" },
+      { key: "'Ain", glyph: "ع", fatha: "عَ", read: "'a" },
+      { key: "Ghain", glyph: "غ", fatha: "غَ", read: "gha" },
+      { key: "Fa", glyph: "ف", fatha: "فَ", read: "fa" },
+      { key: "Qaf", glyph: "ق", fatha: "قَ", read: "qa" },
+      { key: "Kaf", glyph: "ك", fatha: "كَ", read: "ka" },
+      { key: "Lam", glyph: "ل", fatha: "لَ", read: "la" },
+      { key: "Mim", glyph: "م", fatha: "مَ", read: "ma" },
+      { key: "Nun", glyph: "ن", fatha: "نَ", read: "na" },
+      { key: "Wau", glyph: "و", fatha: "وَ", read: "wa" },
+      { key: "Ha", glyph: "ه", fatha: "هَ", read: "ha" },
+      { key: "Ya", glyph: "ي", fatha: "يَ", read: "ya" }
+    ],
+    inggris: [
+      { key: "Apple", indo: "Apel", emoji: "🍎", read: "e-pel" },
+      { key: "Ball", indo: "Bola", emoji: "⚽", read: "bol" },
+      { key: "Cat", indo: "Kucing", emoji: "🐱", read: "ket" },
+      { key: "Dog", indo: "Anjing", emoji: "🐶", read: "dog" },
+      { key: "Sun", indo: "Matahari", emoji: "☀️", read: "san" },
+      { key: "Star", indo: "Bintang", emoji: "⭐", read: "star" },
+      { key: "Moon", indo: "Bulan", emoji: "🌙", read: "mun" },
+      { key: "Car", indo: "Mobil", emoji: "🚗", read: "kar" },
+      { key: "Fish", indo: "Ikan", emoji: "🐟", read: "fish" },
+      { key: "Book", indo: "Buku", emoji: "📖", read: "buk" },
+      { key: "Milk", indo: "Susu", emoji: "🥛", read: "milk" },
+      { key: "Flower", indo: "Bunga", emoji: "🌸", read: "flau-wer" }
+    ]
+  };
+
+  const PUZZLE_POOL = [
+    { id: "apple", emoji: "🍎", label: "Apel" },
+    { id: "cat", emoji: "🐱", label: "Kucing" },
+    { id: "star", emoji: "⭐", label: "Bintang" },
+    { id: "car", emoji: "🚗", label: "Mobil" },
+    { id: "duck", emoji: "🦆", label: "Bebek" },
+    { id: "flower", emoji: "🌸", label: "Bunga" },
+    { id: "balloon", emoji: "🎈", label: "Balon" },
+    { id: "sun", emoji: "☀️", label: "Matahari" }
+  ];
+
+  const MODULE_META = {
+    huruf: { title: "Huruf A–Z", speakLabel: "Belajar Huruf" },
+    angka: { title: "Angka 1–10", speakLabel: "Belajar Angka" },
+    warna: { title: "Warna Ceria", speakLabel: "Belajar Warna" },
+    bentuk: { title: "Bentuk Seru", speakLabel: "Belajar Bentuk" },
+    hewan: { title: "Dunia Hewan", speakLabel: "Dunia Hewan" },
+    hijaiyah: { title: "Huruf Hijaiyah", speakLabel: "Belajar Hijaiyah" },
+    inggris: { title: "Bahasa Inggris", speakLabel: "Bahasa Inggris Dasar" }
+  };
+
+  const STICKERS = [
+    { id: "s1", emoji: "🌈", title: "Pelangi Ceria", req: 1 },
+    { id: "s2", emoji: "🐥", title: "Anak Ayam Lucu", req: 3 },
+    { id: "s3", emoji: "🚀", title: "Roket Pintar", req: 6 },
+    { id: "s4", emoji: "🧁", title: "Kue Bintang", req: 10 },
+    { id: "s5", emoji: "🦄", title: "Kuda Ajaib", req: 15 },
+    { id: "s6", emoji: "🐬", title: "Lumba-lumba", req: 20 },
+    { id: "s7", emoji: "🦖", title: "Dino Ramah", req: 25 },
+    { id: "s8", emoji: "👑", title: "Juara EsjeKids", req: 35 }
+  ];
+
+  // ====== STATE ======
+  const defaultState = {
+    childName: "",
+    stars: 0,
+    soundOn: true,
+    timerMinutes: 15,
+    quizzesCompleted: 0,
+    best: { huruf: 0, angka: 0, warna: 0, bentuk: 0, hewan: 0, hijaiyah: 0, inggris: 0 }
+  };
+
+  let state = loadState();
+  let currentModule = "huruf";
+  let currentIndex = 0;
+  let currentMode = "learn";
+  let countedMap = {};
+  let quiz = null;
+  let gateAnswer = 7;
+  let sessionStartMs = Date.now();
+  let breakTimerId = null;
+
+  // ====== AUDIO ENGINE (Web Audio + Web Speech API) ======
+  let audioCtx = null;
+
+  function ensureAudioCtx() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, duration = 0.12, type = "sine", delay = 0, vol = 0.14) {
+    if (!state.soundOn) return;
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playClick() {
+    playTone(520, 0.07, "triangle", 0, 0.09);
+  }
+
+  function playSuccess() {
+    playTone(523.25, 0.12, "triangle", 0, 0.14);
+    playTone(659.25, 0.12, "triangle", 0.09, 0.14);
+    playTone(783.99, 0.18, "triangle", 0.18, 0.16);
+  }
+
+  function playFanfare() {
+    playTone(523.25, 0.13, "triangle", 0, 0.14);
+    playTone(659.25, 0.13, "triangle", 0.1, 0.14);
+    playTone(783.99, 0.13, "triangle", 0.2, 0.14);
+    playTone(1046.5, 0.32, "triangle", 0.3, 0.16);
+  }
+
+  function playWrong() {
+    playTone(260, 0.14, "sine", 0, 0.12);
+    playTone(210, 0.18, "sine", 0.11, 0.11);
+  }
+
+  function speak(text, lang = "id-ID") {
+    if (!state.soundOn) return;
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = lang === "en-US" ? 0.88 : 0.92;
+      utter.pitch = 1.06;
+      window.speechSynthesis.speak(utter);
+    } catch (_) {
+      // Ignore speech errors on restricted devices
+    }
+  }
+
+  // ====== STORAGE ======
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(defaultState),
+        ...parsed,
+        best: { ...defaultState.best, ...(parsed.best || {}) }
+      };
+    } catch (_) {
+      return structuredClone(defaultState);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  // ====== DOM HELPERS ======
+  const $ = (id) => document.getElementById(id);
+
+  function showView(viewId) {
+    document.querySelectorAll(".view").forEach((v) => v.classList.remove("view-active"));
+    $(viewId).classList.add("view-active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function launchConfetti(count = 24) {
+    const layer = $("confetti-layer");
+    const colors = ["#f59e0b", "#f43f5e", "#14b8a6", "#3b82f6", "#22c55e", "#ec4899"];
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.width = `${8 + Math.random() * 9}px`;
+      piece.style.height = `${8 + Math.random() * 9}px`;
+      piece.style.animationDelay = `${Math.random() * 0.25}s`;
+      piece.style.animationDuration = `${1.15 + Math.random() * 0.7}s`;
+      layer.appendChild(piece);
+      setTimeout(() => piece.remove(), 2200);
+    }
+  }
+
+  function refreshHeaderAndHome() {
+    const name = state.childName.trim();
+    $("greeting-title").textContent = name ? `Halo, ${name}! 👋` : "Halo, Adik Hebat! 👋";
+    $("star-count").textContent = state.stars;
+    $("sticker-star-total").textContent = state.stars;
+    $("sound-icon").textContent = state.soundOn ? "🔊" : "🔇";
+    $("btn-toggle-sfx-parent").textContent = state.soundOn ? "Suara: Aktif" : "Suara: Mati";
+
+    ["huruf", "angka", "warna", "bentuk", "hewan", "hijaiyah", "inggris"].forEach((mod) => {
+      const el = $(`badge-${mod}`);
+      if (el) el.textContent = `${state.best[mod] || 0}/5`;
+    });
+  }
+
+  // ====== OPEN MODULE ======
+  function openModule(mod, mode = "learn") {
+    playClick();
+    if (mod === "gambar") {
+      showView("view-draw");
+      initCanvasOnce();
+      speak("Ayo menggambar sesukamu!");
+      return;
+    }
+    if (mod === "puzzle") {
+      showView("view-puzzle");
+      startPuzzleGame(puzzlePairsTarget);
+      speak("Ayo cocokkan gambar yang sama!");
+      return;
+    }
+    currentModule = mod;
+    currentIndex = 0;
+    countedMap = {};
+    $("activity-title").textContent = MODULE_META[mod].title;
+    showView("view-activity");
+    setMode(mode);
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    const isLearn = mode === "learn";
+    $("tab-learn").classList.toggle("active", isLearn);
+    $("tab-learn").setAttribute("aria-selected", String(isLearn));
+    $("tab-quiz").classList.toggle("active", !isLearn);
+    $("tab-quiz").setAttribute("aria-selected", String(!isLearn));
+
+    $("panel-learn").classList.toggle("hidden", !isLearn);
+    $("panel-quiz").classList.toggle("hidden", isLearn);
+
+    if (isLearn) {
+      renderLearnStrip();
+      renderLearnCard();
+    } else {
+      startQuiz();
+    }
+  }
+
+  // ====== LEARN MODE ======
+  function getLearnSpeech(mod, item) {
+    switch (mod) {
+      case "huruf":
+        return `${item.key}. Untuk ${item.word}.`;
+      case "angka":
+        return `Angka ${item.key}, ${item.word}.`;
+      case "warna":
+        return `Ini warna ${item.key}. Seperti ${item.example}.`;
+      case "bentuk":
+        return `Ini bentuk ${item.key}. ${item.example}.`;
+      case "hewan":
+        return `Ini ${item.key}. Suaranya ${item.sound}`;
+      case "hijaiyah":
+        return `Huruf ${item.key}. Dibaca ${item.read}.`;
+      case "inggris":
+        return item.key;
+      default:
+        return item.key;
+    }
+  }
+
+  function speakLearnItem(mod, item) {
+    if (mod === "inggris") {
+      speak(item.key, "en-US");
+    } else {
+      speak(getLearnSpeech(mod, item), "id-ID");
+    }
+  }
+
+  function renderLearnStrip() {
+    const strip = $("learn-strip");
+    strip.innerHTML = "";
+    const items = DATA[currentModule];
+    items.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "strip-btn" + (idx === currentIndex ? " active" : "") + (currentModule === "hijaiyah" ? " arabic-glyph" : "");
+      if (currentModule === "hewan") {
+        btn.textContent = item.emoji;
+      } else if (currentModule === "hijaiyah") {
+        btn.textContent = item.glyph;
+      } else if (currentModule === "inggris") {
+        btn.textContent = item.emoji;
+      } else {
+        btn.textContent = item.key;
+      }
+      btn.title = item.key;
+      btn.addEventListener("click", () => {
+        playClick();
+        currentIndex = idx;
+        countedMap = {};
+        renderLearnStrip();
+        renderLearnCard(true);
+      });
+      strip.appendChild(btn);
+    });
+  }
+
+  function renderLearnCard(shouldSpeak = false) {
+    const card = $("learn-card");
+    const item = DATA[currentModule][currentIndex];
+    let html = "";
+
+    if (currentModule === "huruf") {
+      html = `
+        <div class="learn-big-letter" style="color:${item.color}">${item.key}${item.lower}</div>
+        <div class="learn-emoji">${item.emoji}</div>
+        <div class="learn-word">${item.word}</div>
+        <div class="learn-sub">Ketuk kartu untuk mendengar lagi</div>
+      `;
+    } else if (currentModule === "angka") {
+      let dotsHtml = `<div class="count-grid" id="count-grid">`;
+      for (let i = 1; i <= item.count; i++) {
+        const isCounted = !!countedMap[i];
+        dotsHtml += `
+          <button type="button" class="count-item ${isCounted ? "counted" : ""}" data-n="${i}" aria-label="Hitung ${i}">
+            ${item.emoji}
+            ${isCounted ? `<span class="count-num">${countedMap[i]}</span>` : ""}
+          </button>
+        `;
+      }
+      dotsHtml += `</div>`;
+      html = `
+        <div class="learn-big-letter" style="color:${item.color}">${item.key}</div>
+        <div class="learn-word">${item.word}</div>
+        ${dotsHtml}
+        <div class="learn-sub">Ketuk gambarnya satu per satu untuk menghitung!</div>
+      `;
+    } else if (currentModule === "warna") {
+      html = `
+        <div class="color-swatch-lg" style="background:${item.hex}"></div>
+        <div class="learn-word">${item.key}</div>
+        <div class="learn-sub">${item.emoji} ${item.example}</div>
+      `;
+    } else if (currentModule === "bentuk") {
+      html = `
+        <div style="margin-bottom:10px">${item.svg}</div>
+        <div class="learn-word">${item.key}</div>
+        <div class="learn-sub">${item.example}</div>
+      `;
+    } else if (currentModule === "hewan") {
+      html = `
+        <div class="learn-emoji">${item.emoji}</div>
+        <div class="learn-word">${item.key}</div>
+        <div class="learn-sound-tag">${item.sound}</div>
+        <div class="learn-sub">${item.fact}</div>
+      `;
+    } else if (currentModule === "hijaiyah") {
+      html = `
+        <div class="arabic-glyph-lg">${item.glyph}</div>
+        <div class="learn-word">${item.key}</div>
+        <div class="learn-sound-tag" style="background:#d1fae5;color:#065f46">Fathah: <span class="arabic-glyph" style="font-size:1.35rem;margin-inline:4px">${item.fatha}</span> (${item.read})</div>
+        <div class="learn-sub">Ketuk kartu untuk mendengar lagi</div>
+      `;
+    } else if (currentModule === "inggris") {
+      html = `
+        <div class="learn-emoji">${item.emoji}</div>
+        <div class="learn-word">${item.key}</div>
+        <div class="learn-sub">Artinya: <strong>${item.indo}</strong></div>
+        <div class="english-pronounce-tag">Cara baca: "${item.read}"</div>
+      `;
+    }
+
+    card.innerHTML = html;
+
+    // Bind counting items if angka
+    if (currentModule === "angka") {
+      card.querySelectorAll(".count-item").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = el.dataset.n;
+          if (!countedMap[id]) {
+            const nextNum = Object.keys(countedMap).length + 1;
+            countedMap[id] = nextNum;
+            playTone(440 + nextNum * 38, 0.09, "triangle", 0, 0.12);
+            speak(String(nextNum));
+            renderLearnCard(false);
+            if (nextNum === item.count) {
+              setTimeout(() => {
+                playSuccess();
+                launchConfetti(14);
+                speak(`Hebat! Semuanya ada ${item.count}`);
+              }, 320);
+            }
+          }
+        });
+      });
+    }
+
+    if (shouldSpeak) {
+      speakLearnItem(currentModule, item);
+    }
+  }
+
+  // ====== QUIZ ENGINE ======
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz() {
+    const pool = shuffle(DATA[currentModule]).slice(0, 5);
+    quiz = {
+      mod: currentModule,
+      questions: pool,
+      index: 0,
+      score: 0,
+      locked: false
+    };
+    renderQuizStep();
+  }
+
+  function renderQuizStep() {
+    const dots = $("quiz-dots");
+    dots.innerHTML = "";
+    for (let i = 0; i < quiz.questions.length; i++) {
+      const d = document.createElement("div");
+      d.className = "quiz-dot" + (i < quiz.index ? " done" : i === quiz.index ? " current" : "");
+      dots.appendChild(d);
+    }
+    $("quiz-score-label").textContent = `Bintang: ${quiz.score}`;
+    $("quiz-feedback").textContent = "";
+
+    const optsWrap = $("quiz-options");
+    optsWrap.innerHTML = "";
+
+    if (quiz.index >= quiz.questions.length) {
+      finishQuiz();
+      return;
+    }
+
+    const target = quiz.questions[quiz.index];
+    const distractors = shuffle(DATA[quiz.mod].filter((x) => x.key !== target.key)).slice(0, 3);
+    const options = shuffle([target, ...distractors]);
+
+    let questionText = "";
+    let visualHtml = "";
+
+    if (quiz.mod === "huruf") {
+      questionText = `Mana huruf ${target.key} untuk ${target.word}?`;
+      visualHtml = `<div class="quiz-visual">${target.emoji}</div>`;
+    } else if (quiz.mod === "angka") {
+      questionText = `Ada berapa ${target.emoji} di bawah ini?`;
+      visualHtml = `<div class="quiz-visual">${target.emoji.repeat(target.count)}</div>`;
+    } else if (quiz.mod === "warna") {
+      questionText = `Mana warna ${target.key}?`;
+    } else if (quiz.mod === "bentuk") {
+      questionText = `Mana bentuk ${target.key}?`;
+    } else if (quiz.mod === "hewan") {
+      questionText = `Hewan apa yang bersuara "${target.sound}"?`;
+    } else if (quiz.mod === "hijaiyah") {
+      questionText = `Mana huruf Hijaiyah "${target.key}"?`;
+    } else if (quiz.mod === "inggris") {
+      questionText = `Bahasa Inggrisnya "${target.indo}" adalah?`;
+      visualHtml = `<div class="quiz-visual">${target.emoji}</div>`;
+    }
+
+    const promptCard = document.querySelector(".quiz-prompt-card");
+    promptCard.innerHTML = `
+      <p class="quiz-question" id="quiz-question">${questionText}</p>
+      ${visualHtml}
+      <button id="btn-repeat-question" class="btn-tactile btn-cream btn-sm" type="button">
+        <span aria-hidden="true">🔊</span> Ulangi Soal
+      </button>
+    `;
+    $("btn-repeat-question").addEventListener("click", () => {
+      playClick();
+      speak(questionText);
+    });
+
+    speak(questionText);
+
+    options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+
+      if (quiz.mod === "huruf") {
+        btn.innerHTML = `<span style="font-size:2.8rem;color:${opt.color}">${opt.key}</span>`;
+      } else if (quiz.mod === "angka") {
+        btn.innerHTML = `<span style="font-size:2.6rem;color:${opt.color}">${opt.key}</span><small>${opt.word}</small>`;
+      } else if (quiz.mod === "warna") {
+        btn.innerHTML = `<span style="width:68px;height:68px;border-radius:20px;background:${opt.hex};display:block;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,0.12)"></span>`;
+      } else if (quiz.mod === "bentuk") {
+        btn.innerHTML = `<div style="transform:scale(0.68);line-height:0">${opt.svg}</div>`;
+      } else if (quiz.mod === "hewan") {
+        btn.innerHTML = `<span style="font-size:2.9rem">${opt.emoji}</span><small>${opt.key}</small>`;
+      } else if (quiz.mod === "hijaiyah") {
+        btn.innerHTML = `<span class="arabic-glyph" style="font-size:3.6rem;color:#059669;line-height:1">${opt.glyph}</span>`;
+      } else if (quiz.mod === "inggris") {
+        btn.innerHTML = `<span style="font-size:1.8rem;color:#0284c7">${opt.key}</span><small style="color:#6f5d57">(${opt.read})</small>`;
+      }
+
+      btn.addEventListener("click", () => handleQuizAnswer(btn, opt.key === target.key, target));
+      optsWrap.appendChild(btn);
+    });
+  }
+
+  function handleQuizAnswer(btn, isCorrect, target) {
+    if (quiz.locked) return;
+    if (isCorrect) {
+      quiz.locked = true;
+      btn.classList.add("correct");
+      quiz.score += 1;
+      state.stars += 1;
+      saveState();
+      refreshHeaderAndHome();
+      playSuccess();
+      launchConfetti(18);
+      const praises = ["Hebat sekali!", "Pintar!", "Benar! Keren!", "Bagus sekali!"];
+      const praise = praises[Math.floor(Math.random() * praises.length)];
+      $("quiz-feedback").textContent = `🌟 ${praise}`;
+      $("quiz-feedback").style.color = "#15803d";
+      speak(praise);
+
+      setTimeout(() => {
+        quiz.index += 1;
+        quiz.locked = false;
+        renderQuizStep();
+      }, 1150);
+    } else {
+      btn.classList.add("wrong");
+      playWrong();
+      $("quiz-feedback").textContent = `Hampir benar! Coba lagi ya 😊`;
+      $("quiz-feedback").style.color = "#be123c";
+      speak(`Coba lagi ya`);
+      setTimeout(() => btn.classList.remove("wrong"), 500);
+    }
+  }
+
+  function finishQuiz() {
+    state.quizzesCompleted += 1;
+    if (quiz.score > (state.best[quiz.mod] || 0)) {
+      state.best[quiz.mod] = quiz.score;
+    }
+    saveState();
+    refreshHeaderAndHome();
+    playFanfare();
+    launchConfetti(42);
+    speak(`Selamat! Kamu mendapat ${quiz.score} bintang!`);
+
+    const promptCard = document.querySelector(".quiz-prompt-card");
+    promptCard.innerHTML = `<p class="quiz-question">Kuis Selesai! 🎉</p>`;
+
+    $("quiz-options").innerHTML = `
+      <div class="quiz-complete-card">
+        <div style="font-size:4rem">🏆</div>
+        <h3>Kamu Hebat!</h3>
+        <p style="font-size:1.15rem;font-weight:700;color:#6f5d57">Kamu berhasil dapat <strong>${quiz.score} dari 5</strong> bintang!</p>
+        <div class="quiz-complete-actions">
+          <button id="btn-replay-quiz" class="btn-tactile btn-amber" type="button">🔄 Main Lagi</button>
+          <button id="btn-home-after-quiz" class="btn-tactile btn-teal" type="button">🏠 Pilih Permainan Lain</button>
+        </div>
+      </div>
+    `;
+    $("btn-replay-quiz").addEventListener("click", () => {
+      playClick();
+      startQuiz();
+    });
+    $("btn-home-after-quiz").addEventListener("click", () => {
+      playClick();
+      showView("view-home");
+    });
+  }
+
+  // ====== STICKER BOOK ======
+  function renderStickers() {
+    $("sticker-star-total").textContent = state.stars;
+    const grid = $("sticker-grid");
+    grid.innerHTML = "";
+    STICKERS.forEach((s) => {
+      const unlocked = state.stars >= s.req;
+      const card = document.createElement("div");
+      card.className = `sticker-card ${unlocked ? "unlocked" : "locked"}`;
+      card.innerHTML = `
+        <div class="sticker-emoji">${unlocked ? s.emoji : "🎁"}</div>
+        <div class="sticker-title">${unlocked ? s.title : "Terkunci"}</div>
+        <div class="sticker-req">${unlocked ? "Sudah Didapat!" : `Butuh ${s.req} 🌟`}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // ====== DRAWING BOARD ======
+  let canvasReady = false;
+  let drawTool = "brush";
+  let drawColor = "#ef4444";
+  let brushSize = 10;
+  let drawing = false;
+  let lastPt = null;
+
+  const DRAW_COLORS = [
+    "#ef4444", "#f97316", "#facc15", "#22c55e",
+    "#0ea5e9", "#3b82f6", "#a855f7", "#3b2f2f"
+  ];
+
+  function initCanvasOnce() {
+    if (canvasReady) return;
+    canvasReady = true;
+
+    const palette = $("color-palette");
+    DRAW_COLORS.forEach((hex, idx) => {
+      const sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "palette-swatch" + (idx === 0 ? " active" : "");
+      sw.style.background = hex;
+      sw.setAttribute("aria-label", `Pilih warna ${hex}`);
+      sw.addEventListener("click", () => {
+        playClick();
+        drawColor = hex;
+        drawTool = "brush";
+        updateToolUI();
+        palette.querySelectorAll(".palette-swatch").forEach((s) => s.classList.remove("active"));
+        sw.classList.add("active");
+      });
+      palette.appendChild(sw);
+    });
+
+    const canvas = $("draw-canvas");
+    const ctx = canvas.getContext("2d");
+    fillWhiteBg(ctx, canvas);
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function drawStar(cx, cy, spikes, outerR, innerR, color) {
+      let rot = (Math.PI / 2) * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const pt = getPos(e);
+      if (drawTool === "stamp") {
+        playTone(680, 0.08, "triangle", 0, 0.1);
+        drawStar(pt.x, pt.y, 5, brushSize * 2.2, brushSize, drawColor);
+        return;
+      }
+      drawing = true;
+      lastPt = pt;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing || drawTool === "stamp") return;
+      const pt = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = drawTool === "eraser" ? brushSize * 2.6 : brushSize;
+      ctx.strokeStyle = drawTool === "eraser" ? "#ffffff" : drawColor;
+      ctx.stroke();
+      lastPt = pt;
+    });
+
+    const stopDraw = () => {
+      drawing = false;
+      lastPt = null;
+    };
+    canvas.addEventListener("pointerup", stopDraw);
+    canvas.addEventListener("pointercancel", stopDraw);
+
+    $("btn-tool-brush").addEventListener("click", () => { playClick(); drawTool = "brush"; updateToolUI(); });
+    $("btn-tool-stamp").addEventListener("click", () => { playClick(); drawTool = "stamp"; updateToolUI(); });
+    $("btn-tool-eraser").addEventListener("click", () => { playClick(); drawTool = "eraser"; updateToolUI(); });
+
+    $("btn-brush-size").addEventListener("click", () => {
+      playClick();
+      const dot = $("brush-size-dot");
+      if (brushSize === 6) {
+        brushSize = 10;
+        dot.className = "size-dot md";
+      } else if (brushSize === 10) {
+        brushSize = 18;
+        dot.className = "size-dot lg";
+      } else {
+        brushSize = 6;
+        dot.className = "size-dot sm";
+      }
+    });
+
+    $("btn-clear-canvas").addEventListener("click", () => {
+      playClick();
+      fillWhiteBg(ctx, canvas);
+    });
+
+    $("btn-save-drawing").addEventListener("click", () => {
+      playSuccess();
+      const link = document.createElement("a");
+      link.download = `karya-esjekids-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  }
+
+  function fillWhiteBg(ctx, canvas) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function updateToolUI() {
+    $("btn-tool-brush").classList.toggle("active", drawTool === "brush");
+    $("btn-tool-stamp").classList.toggle("active", drawTool === "stamp");
+    $("btn-tool-eraser").classList.toggle("active", drawTool === "eraser");
+  }
+
+  // ====== PUZZLE MATCHING GAME ======
+  let puzzlePairsTarget = 4;
+  let puzzleState = {
+    cards: [],
+    flippedIndices: [],
+    matchedCount: 0,
+    moves: 0,
+    locked: false
+  };
+
+  function startPuzzleGame(pairsCount = 4) {
+    puzzlePairsTarget = pairsCount;
+    $("btn-puzzle-easy").classList.toggle("active", pairsCount === 4);
+    $("btn-puzzle-medium").classList.toggle("active", pairsCount === 6);
+
+    const chosen = shuffle(PUZZLE_POOL).slice(0, pairsCount);
+    const deck = shuffle([...chosen, ...chosen]).map((item, idx) => ({
+      ...item,
+      uid: idx,
+      flipped: false,
+      matched: false
+    }));
+
+    puzzleState = {
+      cards: deck,
+      flippedIndices: [],
+      matchedCount: 0,
+      moves: 0,
+      locked: false
+    };
+
+    const board = $("puzzle-board");
+    board.className = `puzzle-board ${pairsCount === 4 ? "level-easy" : "level-medium"}`;
+    $("puzzle-feedback").textContent = "Ketuk dua kartu untuk mencari pasangan yang sama!";
+    $("puzzle-feedback").style.color = "#6f5d57";
+    updatePuzzleStats();
+    renderPuzzleBoard();
+  }
+
+  function updatePuzzleStats() {
+    $("puzzle-pairs").textContent = `${puzzleState.matchedCount}/${puzzlePairsTarget}`;
+    $("puzzle-moves").textContent = String(puzzleState.moves);
+  }
+
+  function renderPuzzleBoard() {
+    const board = $("puzzle-board");
+    board.innerHTML = "";
+    puzzleState.cards.forEach((card, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `puzzle-card${card.flipped ? " flipped" : ""}${card.matched ? " matched" : ""}`;
+      btn.setAttribute("aria-label", card.flipped || card.matched ? card.label : "Kartu tertutup");
+      btn.innerHTML = `
+        <div class="puzzle-face puzzle-front">?</div>
+        <div class="puzzle-face puzzle-back">
+          <span class="puzzle-emoji">${card.emoji}</span>
+          <span class="puzzle-label">${card.label}</span>
+        </div>
+      `;
+      btn.addEventListener("click", () => handlePuzzleFlip(idx));
+      board.appendChild(btn);
+    });
+  }
+
+  function handlePuzzleFlip(idx) {
+    if (puzzleState.locked) return;
+    const card = puzzleState.cards[idx];
+    if (!card || card.flipped || card.matched) return;
+
+    playClick();
+    card.flipped = true;
+    puzzleState.flippedIndices.push(idx);
+    const domCards = $("puzzle-board").children;
+    domCards[idx].classList.add("flipped");
+    domCards[idx].setAttribute("aria-label", card.label);
+    speak(card.label);
+
+    if (puzzleState.flippedIndices.length === 2) {
+      puzzleState.moves += 1;
+      updatePuzzleStats();
+      puzzleState.locked = true;
+
+      const [i1, i2] = puzzleState.flippedIndices;
+      const c1 = puzzleState.cards[i1];
+      const c2 = puzzleState.cards[i2];
+
+      if (c1.id === c2.id) {
+        c1.matched = true;
+        c2.matched = true;
+        puzzleState.matchedCount += 1;
+        puzzleState.flippedIndices = [];
+        updatePuzzleStats();
+
+        setTimeout(() => {
+          domCards[i1].classList.add("matched");
+          domCards[i2].classList.add("matched");
+          playSuccess();
+          launchConfetti(14);
+          $("puzzle-feedback").textContent = `Yay! Ketemu pasangan ${c1.label}! 🌟`;
+          $("puzzle-feedback").style.color = "#15803d";
+          puzzleState.locked = false;
+
+          if (puzzleState.matchedCount === puzzlePairsTarget) {
+            state.stars += 2;
+            saveState();
+            refreshHeaderAndHome();
+            playFanfare();
+            launchConfetti(42);
+            $("puzzle-feedback").textContent = "Hebat! Semua pasangan ketemu! +2 Bintang 🏆";
+            speak("Hebat! Semua pasangan gambar berhasil kamu temukan!");
+          }
+        }, 280);
+      } else {
+        setTimeout(() => {
+          c1.flipped = false;
+          c2.flipped = false;
+          domCards[i1].classList.remove("flipped");
+          domCards[i2].classList.remove("flipped");
+          domCards[i1].setAttribute("aria-label", "Kartu tertutup");
+          domCards[i2].setAttribute("aria-label", "Kartu tertutup");
+          puzzleState.flippedIndices = [];
+          puzzleState.locked = false;
+          $("puzzle-feedback").textContent = "Belum sama, coba ingat letaknya ya 😊";
+          $("puzzle-feedback").style.color = "#be123c";
+          playWrong();
+        }, 780);
+      }
+    }
+  }
+
+  // ====== PARENT GATE & TIMER ======
+  function openParentGate() {
+    playClick();
+    const a = 2 + Math.floor(Math.random() * 5);
+    const b = 1 + Math.floor(Math.random() * 5);
+    gateAnswer = a + b;
+    $("gate-question").textContent = `${a} + ${b} = ?`;
+    $("gate-input").value = "";
+    $("gate-error").classList.add("hidden");
+    $("modal-gate").classList.remove("hidden");
+    setTimeout(() => $("gate-input").focus(), 80);
+  }
+
+  function openParentDashboard() {
+    $("modal-gate").classList.add("hidden");
+    $("p-total-stars").textContent = state.stars;
+    $("p-quizzes-done").textContent = state.quizzesCompleted;
+    const elapsedMin = Math.max(1, Math.round((Date.now() - sessionStartMs) / 60000));
+    $("p-screen-time").textContent = `${elapsedMin} mnt`;
+    $("input-child-name").value = state.childName;
+    $("select-timer").value = String(state.timerMinutes);
+    $("btn-toggle-sfx-parent").textContent = state.soundOn ? "Suara: Aktif" : "Suara: Mati";
+    $("modal-parent").classList.remove("hidden");
+  }
+
+  function scheduleBreakTimer() {
+    if (breakTimerId) clearTimeout(breakTimerId);
+    if (state.timerMinutes > 0) {
+      breakTimerId = setTimeout(() => {
+        $("modal-break").classList.remove("hidden");
+        speak("Waktunya istirahat mata sebentar ya, sayang.");
+      }, state.timerMinutes * 60 * 1000);
+    }
+  }
+
+  // ====== EVENT WIRING ======
+  function bindEvents() {
+    $("btn-home").addEventListener("click", () => { playClick(); showView("view-home"); });
+    $("btn-back-home").addEventListener("click", () => { playClick(); showView("view-home"); });
+    $("btn-back-from-draw").addEventListener("click", () => { playClick(); showView("view-home"); });
+    $("btn-back-from-puzzle").addEventListener("click", () => { playClick(); showView("view-home"); });
+    $("btn-back-from-stickers").addEventListener("click", () => { playClick(); showView("view-home"); });
+
+    $("btn-restart-puzzle").addEventListener("click", () => { playClick(); startPuzzleGame(puzzlePairsTarget); });
+    $("btn-puzzle-easy").addEventListener("click", () => { playClick(); startPuzzleGame(4); });
+    $("btn-puzzle-medium").addEventListener("click", () => { playClick(); startPuzzleGame(6); });
+
+    $("btn-quick-play").addEventListener("click", () => openModule("huruf", "learn"));
+    $("btn-sticker-book").addEventListener("click", () => {
+      playClick();
+      renderStickers();
+      showView("view-stickers");
+    });
+    $("btn-stars").addEventListener("click", () => {
+      playClick();
+      renderStickers();
+      showView("view-stickers");
+    });
+
+    $("btn-sound").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      refreshHeaderAndHome();
+      if (state.soundOn) {
+        playClick();
+        speak("Suara aktif");
+      }
+    });
+
+    document.querySelectorAll(".module-card").forEach((card) => {
+      card.addEventListener("click", () => openModule(card.dataset.module, "learn"));
+    });
+
+    $("tab-learn").addEventListener("click", () => { playClick(); setMode("learn"); });
+    $("tab-quiz").addEventListener("click", () => { playClick(); setMode("quiz"); });
+    $("btn-start-quiz-from-learn").addEventListener("click", () => { playClick(); setMode("quiz"); });
+
+    $("btn-prev-item").addEventListener("click", () => {
+      playClick();
+      const len = DATA[currentModule].length;
+      currentIndex = (currentIndex - 1 + len) % len;
+      countedMap = {};
+      renderLearnStrip();
+      renderLearnCard(true);
+    });
+
+    $("btn-next-item").addEventListener("click", () => {
+      playClick();
+      const len = DATA[currentModule].length;
+      currentIndex = (currentIndex + 1) % len;
+      countedMap = {};
+      renderLearnStrip();
+      renderLearnCard(true);
+    });
+
+    $("btn-speak-item").addEventListener("click", () => {
+      playClick();
+      speakLearnItem(currentModule, DATA[currentModule][currentIndex]);
+    });
+
+    $("learn-card").addEventListener("click", () => {
+      playClick();
+      speakLearnItem(currentModule, DATA[currentModule][currentIndex]);
+    });
+
+    // Parent Gate
+    $("btn-parent").addEventListener("click", openParentGate);
+    $("btn-close-gate").addEventListener("click", () => $("modal-gate").classList.add("hidden"));
+    $("btn-close-parent").addEventListener("click", () => $("modal-parent").classList.add("hidden"));
+
+    $("btn-submit-gate").addEventListener("click", () => {
+      const val = parseInt($("gate-input").value, 10);
+      if (val === gateAnswer) {
+        playSuccess();
+        openParentDashboard();
+      } else {
+        playWrong();
+        $("gate-error").classList.remove("hidden");
+      }
+    });
+
+    $("gate-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("btn-submit-gate").click();
+    });
+
+    $("btn-toggle-sfx-parent").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      refreshHeaderAndHome();
+    });
+
+    $("btn-save-parent").addEventListener("click", () => {
+      state.childName = $("input-child-name").value.trim().slice(0, 20);
+      state.timerMinutes = parseInt($("select-timer").value, 10) || 0;
+      saveState();
+      refreshHeaderAndHome();
+      scheduleBreakTimer();
+      playSuccess();
+      $("modal-parent").classList.add("hidden");
+    });
+
+    $("btn-reset-progress").addEventListener("click", () => {
+      if (confirm("Yakin ingin mengulang semua bintang dan stiker dari awal?")) {
+        state = {
+          ...structuredClone(defaultState),
+          childName: state.childName,
+          soundOn: state.soundOn,
+          timerMinutes: state.timerMinutes
+        };
+        saveState();
+        refreshHeaderAndHome();
+        openParentDashboard();
+      }
+    });
+
+    $("btn-dismiss-break").addEventListener("click", () => {
+      playClick();
+      $("modal-break").classList.add("hidden");
+      scheduleBreakTimer();
+    });
+  }
+
+  // Init
+  refreshHeaderAndHome();
+  bindEvents();
+  scheduleBreakTimer();
+})();
+
+</script>
+</body>
+</html>
