@@ -1065,6 +1065,15 @@
 
     document.querySelectorAll(".module-card").forEach((card) => {
       card.addEventListener("click", () => openModule(card.dataset.module, "learn"));
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        card.style.setProperty("--tilt-y", `${(x * 12).toFixed(2)}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-y", "0deg");
+      });
     });
 
     $("tab-learn").addEventListener("click", () => { playClick(); setMode("learn"); });

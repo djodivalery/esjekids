@@ -1656,6 +1656,583 @@ body.app-locked {
   }
 }
 
+/* =========================================================
+   ESJEKIDS — 3D CLAYMORPHISM / GLOSSY TOY-BOX UPGRADE LAYER
+   ========================================================= */
+
+/* Floating 3D Glossy Spheres in background */
+.bg-blob {
+  opacity: 0.72;
+  filter: none;
+  box-shadow:
+    inset -18px -22px 36px rgba(120, 72, 24, 0.14),
+    inset 18px 18px 28px rgba(255, 255, 255, 0.85),
+    0 24px 48px rgba(120, 72, 24, 0.12);
+}
+
+.blob-1 {
+  background: radial-gradient(circle at 32% 28%, #fffbeb 0%, #fde68a 42%, #f59e0b 100%);
+}
+
+.blob-2 {
+  background: radial-gradient(circle at 32% 28%, #ecfdf5 0%, #6ee7b7 45%, #10b981 100%);
+}
+
+.blob-3 {
+  background: radial-gradient(circle at 32% 28%, #fff1f2 0%, #fda4af 45%, #f43f5e 100%);
+}
+
+/* Chunky 3D Header Pills & Buttons */
+.brand-btn,
+.stat-pill,
+.icon-btn {
+  border-width: 2px;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -4px 0 rgba(82, 54, 34, 0.08),
+    0 7px 0 #dfc5a4,
+    0 14px 24px rgba(82, 54, 34, 0.16);
+}
+
+.star-pill {
+  background: linear-gradient(180deg, #fff6cc 0%, #fde68a 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -4px 0 rgba(180, 83, 9, 0.18),
+    0 7px 0 #d9a13a,
+    0 14px 24px rgba(217, 119, 6, 0.22);
+}
+
+.brand-icon {
+  background: linear-gradient(145deg, #fff3b0 0%, #fbbf24 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 0 rgba(180, 83, 9, 0.28),
+    0 4px 8px rgba(180, 83, 9, 0.22);
+}
+
+.brand-btn:active,
+.stat-pill:active,
+.icon-btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 2px 0 #d5ba98,
+    0 6px 12px rgba(82, 54, 34, 0.12);
+}
+
+/* 3D Tactile Push Buttons */
+.btn-tactile {
+  position: relative;
+  overflow: hidden;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.16);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.btn-tactile::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 12%;
+  right: 12%;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.btn-amber {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 58%, #ea8a00 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -4px 0 rgba(146, 64, 14, 0.25),
+    0 8px 0 #b45309,
+    0 16px 26px rgba(180, 83, 9, 0.32);
+}
+.btn-amber:active {
+  transform: translateY(6px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    0 2px 0 #b45309,
+    0 6px 12px rgba(180, 83, 9, 0.22);
+}
+
+.btn-teal {
+  background: linear-gradient(180deg, #5eead4 0%, #14b8a6 58%, #0d9488 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -4px 0 rgba(15, 118, 110, 0.25),
+    0 8px 0 #0f766e,
+    0 16px 26px rgba(15, 118, 110, 0.3);
+}
+.btn-teal:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #0f766e, 0 6px 12px rgba(15, 118, 110, 0.2);
+}
+
+.btn-green {
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 58%, #16a34a 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -4px 0 rgba(21, 128, 61, 0.25),
+    0 8px 0 #15803d,
+    0 16px 26px rgba(21, 128, 61, 0.28);
+}
+.btn-green:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #15803d;
+}
+
+.btn-cream {
+  text-shadow: none;
+  background: linear-gradient(180deg, #ffffff 0%, #fff3e2 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -4px 0 rgba(133, 94, 62, 0.08),
+    0 7px 0 #d9be9e,
+    0 14px 22px rgba(82, 54, 34, 0.14);
+}
+.btn-cream:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #d9be9e;
+}
+
+/* 3D Hero Stage & Embossed Lion Medallion */
+.hero-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fff4e0 62%, #ffe8c2 100%);
+  border: 3px solid #fff7ea;
+  box-shadow:
+    inset 0 6px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -8px 18px rgba(217, 119, 6, 0.1),
+    0 12px 0 #e6cba7,
+    0 24px 46px rgba(120, 72, 24, 0.18);
+  position: relative;
+}
+
+.mascot-circle {
+  background: radial-gradient(circle at 32% 28%, #fef9c3 0%, #fcd34d 45%, #f59e0b 88%, #d97706 100%);
+  border: 7px solid #fff;
+  box-shadow:
+    inset -8px -12px 22px rgba(180, 83, 9, 0.28),
+    inset 10px 10px 20px rgba(255, 255, 255, 0.65),
+    0 14px 0 #d98212,
+    0 24px 36px rgba(180, 83, 9, 0.34);
+}
+
+.mascot-emoji {
+  filter: drop-shadow(0 8px 6px rgba(120, 53, 15, 0.28));
+}
+
+.mascot-speech {
+  background: linear-gradient(180deg, #ffffff 0%, #fff6e9 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 #e2c8a8,
+    0 10px 18px rgba(82, 54, 34, 0.12);
+}
+
+/* 3D Glossy Toy Module Cards (9-card grid) */
+.module-grid {
+  perspective: 1100px;
+}
+
+.module-card {
+  border-radius: 32px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+  will-change: transform;
+}
+
+/* Curved glossy top sheen on every toy block */
+.module-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10%;
+  right: -10%;
+  height: 46%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border-radius: 0 0 55% 55%;
+  pointer-events: none;
+}
+
+.module-card:hover {
+  transform: translateY(-7px) rotateX(6deg) rotateY(var(--tilt-y, 0deg));
+}
+
+.module-card:active {
+  transform: translateY(7px) scale(0.985);
+}
+
+.module-icon {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 4px 8px rgba(255, 255, 255, 0.48),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.12),
+    0 8px 16px rgba(0, 0, 0, 0.16);
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+  transform: translateZ(16px);
+}
+
+.module-card h3 {
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+  transform: translateZ(12px);
+}
+
+.module-card p {
+  transform: translateZ(8px);
+}
+
+.module-badge {
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 4px 8px rgba(0, 0, 0, 0.14);
+  transform: translateZ(14px);
+}
+
+.card-coral {
+  background: linear-gradient(160deg, #fda4af 0%, #fb7185 32%, #f43f5e 75%, #e11d48 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -6px 0 rgba(136, 19, 55, 0.25),
+    0 11px 0 #be123c,
+    0 22px 34px rgba(244, 63, 94, 0.34);
+}
+.card-coral:active { box-shadow: 0 4px 0 #be123c, 0 10px 18px rgba(244, 63, 94, 0.24); }
+
+.card-teal {
+  background: linear-gradient(160deg, #99f6e4 0%, #2dd4bf 32%, #14b8a6 75%, #0d9488 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -6px 0 rgba(17, 94, 89, 0.26),
+    0 11px 0 #0f766e,
+    0 22px 34px rgba(13, 148, 136, 0.34);
+}
+.card-teal:active { box-shadow: 0 4px 0 #0f766e, 0 10px 18px rgba(13, 148, 136, 0.24); }
+
+.card-amber {
+  background: linear-gradient(160deg, #fde68a 0%, #fbbf24 34%, #f59e0b 75%, #d97706 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -6px 0 rgba(146, 64, 14, 0.26),
+    0 11px 0 #b45309,
+    0 22px 34px rgba(245, 158, 11, 0.36);
+}
+.card-amber:active { box-shadow: 0 4px 0 #b45309, 0 10px 18px rgba(245, 158, 11, 0.26); }
+
+.card-blue {
+  background: linear-gradient(160deg, #bfdbfe 0%, #60a5fa 32%, #3b82f6 75%, #2563eb 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -6px 0 rgba(30, 64, 175, 0.26),
+    0 11px 0 #1d4ed8,
+    0 22px 34px rgba(59, 130, 246, 0.34);
+}
+.card-blue:active { box-shadow: 0 4px 0 #1d4ed8, 0 10px 18px rgba(59, 130, 246, 0.24); }
+
+.card-green {
+  background: linear-gradient(160deg, #bbf7d0 0%, #4ade80 32%, #22c55e 75%, #16a34a 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -6px 0 rgba(20, 83, 45, 0.26),
+    0 11px 0 #15803d,
+    0 22px 34px rgba(22, 163, 74, 0.34);
+}
+.card-green:active { box-shadow: 0 4px 0 #15803d, 0 10px 18px rgba(22, 163, 74, 0.24); }
+
+.card-emerald {
+  background: linear-gradient(160deg, #a7f3d0 0%, #34d399 32%, #10b981 75%, #059669 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -6px 0 rgba(6, 78, 59, 0.26),
+    0 11px 0 #065f46,
+    0 22px 34px rgba(5, 150, 105, 0.34);
+}
+.card-emerald:active { box-shadow: 0 4px 0 #065f46, 0 10px 18px rgba(5, 150, 105, 0.24); }
+
+.card-sky {
+  background: linear-gradient(160deg, #bae6fd 0%, #38bdf8 32%, #0ea5e9 75%, #0284c7 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -6px 0 rgba(7, 89, 133, 0.26),
+    0 11px 0 #075985,
+    0 22px 34px rgba(2, 132, 199, 0.34);
+}
+.card-sky:active { box-shadow: 0 4px 0 #075985, 0 10px 18px rgba(2, 132, 199, 0.24); }
+
+.card-orange {
+  background: linear-gradient(160deg, #fed7aa 0%, #fb923c 32%, #f97316 75%, #ea580c 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -6px 0 rgba(124, 45, 18, 0.26),
+    0 11px 0 #9a3412,
+    0 22px 34px rgba(234, 88, 12, 0.34);
+}
+.card-orange:active { box-shadow: 0 4px 0 #9a3412, 0 10px 18px rgba(234, 88, 12, 0.24); }
+
+.card-berry {
+  background: linear-gradient(160deg, #fbcfe8 0%, #f472b6 32%, #ec4899 75%, #db2777 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -6px 0 rgba(131, 24, 67, 0.26),
+    0 11px 0 #9d174d,
+    0 22px 34px rgba(219, 39, 119, 0.34);
+}
+.card-berry:active { box-shadow: 0 4px 0 #9d174d, 0 10px 18px rgba(219, 39, 119, 0.24); }
+
+/* 3D Recessed Mode Switch & Level Switch */
+.mode-switch,
+.puzzle-level-switch {
+  background: #ebd7be;
+  box-shadow:
+    inset 0 4px 8px rgba(82, 54, 34, 0.16),
+    0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.mode-tab.active {
+  background: linear-gradient(180deg, #ffffff 0%, #fff6e8 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.95),
+    0 4px 0 #d6bca0,
+    0 6px 12px rgba(82, 54, 34, 0.14);
+}
+
+/* 3D Learn Flashcard Block */
+.learn-card {
+  background: linear-gradient(155deg, #ffffff 0%, #fff9f0 70%, #ffefd6 100%);
+  border: 4px solid #fffdf9;
+  box-shadow:
+    inset 0 6px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -10px 18px rgba(180, 120, 60, 0.08),
+    0 14px 0 #e2c8a7,
+    0 28px 48px rgba(82, 54, 34, 0.18);
+}
+
+.learn-big-letter,
+.arabic-glyph-lg {
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.08));
+}
+
+.learn-emoji {
+  filter: drop-shadow(0 10px 10px rgba(82, 54, 34, 0.2));
+}
+
+.color-swatch-lg {
+  border: 7px solid #fff;
+  box-shadow:
+    inset -10px -14px 20px rgba(0, 0, 0, 0.18),
+    inset 12px 12px 18px rgba(255, 255, 255, 0.45),
+    0 12px 0 rgba(0, 0, 0, 0.12),
+    0 22px 32px rgba(0, 0, 0, 0.2);
+}
+
+.count-item {
+  background: linear-gradient(180deg, #fffdf9 0%, #ffefd9 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 #dfc5a6,
+    0 8px 14px rgba(82, 54, 34, 0.12);
+}
+
+.count-item.counted {
+  background: linear-gradient(180deg, #e6fffa 0%, #99f6e4 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.9),
+    0 5px 0 #0d9488,
+    0 10px 18px rgba(13, 148, 136, 0.26);
+}
+
+.nav-arrow {
+  background: linear-gradient(180deg, #ffffff 0%, #fff1dc 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.95),
+    0 8px 0 #d9be9e,
+    0 14px 22px rgba(82, 54, 34, 0.16);
+}
+
+.strip-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4e4 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 #dfc5a6,
+    0 8px 12px rgba(82, 54, 34, 0.1);
+}
+
+.strip-btn.active {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.55),
+    0 5px 0 #b45309,
+    0 10px 16px rgba(180, 83, 9, 0.28);
+}
+
+/* 3D Quiz Blocks */
+.quiz-prompt-card,
+.quiz-complete-card {
+  background: linear-gradient(155deg, #ffffff 0%, #fff6e6 100%);
+  border: 4px solid #fffdf9;
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.95),
+    0 10px 0 #e2c8a7,
+    0 20px 36px rgba(82, 54, 34, 0.15);
+}
+
+.quiz-opt {
+  background: linear-gradient(180deg, #ffffff 0%, #fff6e8 100%);
+  border: 3px solid #fffdf9;
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -5px 0 rgba(133, 94, 62, 0.08),
+    0 10px 0 #dfc5a6,
+    0 18px 28px rgba(82, 54, 34, 0.14);
+}
+
+.quiz-opt:active {
+  transform: translateY(7px);
+  box-shadow: 0 3px 0 #dfc5a6;
+}
+
+.quiz-opt.correct {
+  background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.7),
+    0 10px 0 #16a34a,
+    0 18px 28px rgba(22, 163, 74, 0.28);
+}
+
+.quiz-opt.wrong {
+  background: linear-gradient(180deg, #ffe4e6 0%, #fda4af 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.65),
+    0 10px 0 #e11d48,
+    0 18px 28px rgba(225, 29, 72, 0.26);
+}
+
+/* 3D Puzzle Flip Cards */
+.puzzle-status-bar {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4e4 100%);
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.95),
+    0 7px 0 #e2c8a7,
+    0 14px 24px rgba(82, 54, 34, 0.12);
+}
+
+.puzzle-front {
+  background: linear-gradient(155deg, #fde68a 0%, #fb923c 55%, #ea580c 100%);
+  border: 4px solid #fff7e6;
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -6px 0 rgba(124, 45, 18, 0.25),
+    0 10px 0 #b45309,
+    0 18px 28px rgba(194, 65, 12, 0.28);
+  text-shadow: 0 3px 0 rgba(124, 45, 18, 0.28);
+}
+
+.puzzle-back {
+  background: linear-gradient(160deg, #ffffff 0%, #fff6e8 100%);
+  border: 4px solid #fffdf9;
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.95),
+    0 10px 0 #dec3a2,
+    0 18px 26px rgba(82, 54, 34, 0.16);
+}
+
+.puzzle-emoji {
+  filter: drop-shadow(0 6px 6px rgba(82, 54, 34, 0.18));
+}
+
+/* 3D Drawing Board & Marble Swatches */
+.draw-workspace {
+  background: linear-gradient(155deg, #ffffff 0%, #fff4e4 100%);
+  border: 4px solid #fffdf9;
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.95),
+    0 12px 0 #e2c8a7,
+    0 24px 40px rgba(82, 54, 34, 0.16);
+}
+
+.palette-swatch {
+  box-shadow:
+    inset -4px -5px 8px rgba(0, 0, 0, 0.24),
+    inset 5px 5px 8px rgba(255, 255, 255, 0.55),
+    0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.tool-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #fff2de 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.95),
+    0 5px 0 #dfc5a6,
+    0 8px 14px rgba(82, 54, 34, 0.12);
+}
+
+.tool-btn.active {
+  background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.6),
+    0 5px 0 #b45309;
+}
+
+.canvas-frame {
+  box-shadow: inset 0 6px 14px rgba(82, 54, 34, 0.12);
+}
+
+/* 3D Sticker Collector Tiles */
+.sticker-card {
+  background: linear-gradient(155deg, #ffffff 0%, #fff5e6 100%);
+  border: 3px solid #fffdf9;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.95),
+    0 9px 0 #e2c8a7,
+    0 16px 26px rgba(82, 54, 34, 0.14);
+}
+
+.sticker-card.unlocked {
+  background: linear-gradient(155deg, #fffdf9 0%, #fef3c7 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.95),
+    0 10px 0 #e5b74a,
+    0 18px 30px rgba(217, 119, 6, 0.24);
+}
+
+.sticker-emoji {
+  filter: drop-shadow(0 6px 6px rgba(82, 54, 34, 0.2));
+}
+
+/* 3D Modals & Access Code Lock Card */
+.modal-card,
+.access-card {
+  background: linear-gradient(155deg, #ffffff 0%, #fff5e6 100%);
+  border: 4px solid #fffdf9;
+  box-shadow:
+    inset 0 6px 0 rgba(255, 255, 255, 0.95),
+    0 14px 0 #dfc5a4,
+    0 32px 64px rgba(59, 47, 47, 0.28);
+}
+
+.access-mascot {
+  background: radial-gradient(circle at 32% 28%, #fef9c3 0%, #fcd34d 45%, #f59e0b 90%);
+  box-shadow:
+    inset -6px -10px 18px rgba(180, 83, 9, 0.26),
+    inset 8px 8px 16px rgba(255, 255, 255, 0.65),
+    0 10px 0 #d98212,
+    0 18px 28px rgba(180, 83, 9, 0.3);
+}
+
+.access-input,
+.gate-input,
+.text-input {
+  box-shadow: inset 0 4px 10px rgba(82, 54, 34, 0.1);
+}
+
+.p-stat {
+  background: linear-gradient(180deg, #fffdf9 0%, #ffefd6 100%);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.9),
+    0 5px 0 #e4cba9;
+}
+
 </style>
 </head>
 <body>
@@ -3088,6 +3665,15 @@ body.app-locked {
 
     document.querySelectorAll(".module-card").forEach((card) => {
       card.addEventListener("click", () => openModule(card.dataset.module, "learn"));
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        card.style.setProperty("--tilt-y", `${(x * 12).toFixed(2)}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-y", "0deg");
+      });
     });
 
     $("tab-learn").addEventListener("click", () => { playClick(); setMode("learn"); });
