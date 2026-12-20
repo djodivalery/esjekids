@@ -1467,6 +1467,114 @@ body {
   color: var(--ink-soft);
 }
 
+/* Access Code Lock Screen */
+.access-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(254, 243, 199, 0.96), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(204, 251, 241, 0.92), transparent 38%),
+    radial-gradient(circle at 75% 86%, rgba(255, 228, 230, 0.92), transparent 42%),
+    linear-gradient(180deg, #fff8ee 0%, #ffefd9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.access-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 3px solid #f5dfc1;
+  border-radius: 34px;
+  padding: 34px 28px 28px;
+  text-align: center;
+  box-shadow: 0 12px 0 rgba(82, 54, 34, 0.08), 0 28px 60px rgba(82, 54, 34, 0.16);
+  animation: popBounce 0.3s ease;
+}
+
+.access-mascot {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fde68a 0%, #fbbf24 100%);
+  border: 5px solid #fff;
+  box-shadow: 0 10px 20px rgba(217, 119, 6, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+}
+
+.access-brand {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #92400e;
+  background: var(--amber-soft);
+  border: 2px solid #fde68a;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+.access-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.access-desc {
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.access-input-wrap {
+  margin-bottom: 12px;
+}
+
+.access-input {
+  width: 100%;
+  border: 3px solid #ecd5b8;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: #fffdf9;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.access-input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+.access-foot {
+  margin-top: 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+body.app-locked {
+  overflow: hidden;
+}
+
 /* Footer */
 .app-footer {
   position: relative;
@@ -1874,6 +1982,7 @@ body {
       <div class="parent-actions">
         <button id="btn-save-parent" class="btn-tactile btn-teal" type="button">Simpan Pengaturan</button>
         <button id="btn-reset-progress" class="btn-tactile btn-coral-outline" type="button">Reset Progres</button>
+        <button id="btn-lock-app" class="btn-tactile btn-cream btn-sm" type="button">🔐 Kunci Aplikasi</button>
       </div>
       <p class="license-note">Lisensi Produk Digital Personal • EsjeKids Edukasi</p>
     </div>
@@ -1886,6 +1995,24 @@ body {
       <h2 id="break-title">Waktunya Istirahat Mata!</h2>
       <p class="modal-desc">Hebat sudah belajar hari ini! Yuk lihat ke luar jendela dan minum air sebentar bersama Ayah/Bunda.</p>
       <button id="btn-dismiss-break" class="btn-tactile btn-amber btn-full" type="button">Lanjut Nanti / Mengerti</button>
+    </div>
+  </div>
+
+  <!-- ACCESS CODE LOCK SCREEN (LYNK.ID) -->
+  <div id="modal-access-lock" class="access-lock hidden" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <div class="access-card">
+      <div class="access-mascot" aria-hidden="true">🦁</div>
+      <div class="access-brand">⭐ EsjeKids</div>
+      <h2 id="access-title">Masukkan Kode Akses</h2>
+      <p class="access-desc">Masukkan kode akses yang Anda terima setelah pembelian di <strong>Lynk.id</strong>. Cukup dimasukkan <strong>1 kali</strong> di perangkat ini.</p>
+      <div class="access-input-wrap">
+        <input id="access-code-input" class="access-input" type="text" placeholder="Contoh: ESJEKIDS..." autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      </div>
+      <p id="access-error" class="gate-error hidden">Kode akses belum sesuai. Pastikan penulisan sudah benar ya.</p>
+      <button id="btn-unlock-app" class="btn-tactile btn-amber btn-full" type="button">
+        <span aria-hidden="true">🔓</span> Buka Aplikasi EsjeKids
+      </button>
+      <p class="access-foot">Belum punya kode? Dapatkan akses resmi di toko <strong>Lynk.id EsjeKids</strong>.</p>
     </div>
   </div>
 
@@ -3045,17 +3172,96 @@ body {
       }
     });
 
+    $("btn-lock-app").addEventListener("click", () => {
+      if (confirm("Kunci kembali aplikasi dan tampilkan layar Kode Akses?")) {
+        try { localStorage.removeItem(ACCESS_STORAGE_KEY); } catch (_) {}
+        $("modal-parent").classList.add("hidden");
+        showAccessLock();
+      }
+    });
+
     $("btn-dismiss-break").addEventListener("click", () => {
       playClick();
       $("modal-break").classList.add("hidden");
       scheduleBreakTimer();
     });
+
+    $("btn-unlock-app").addEventListener("click", handleUnlockSubmit);
+    $("access-code-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleUnlockSubmit();
+    });
+  }
+
+  // ====== ACCESS CODE LOCK (LYNK.ID) ======
+  const ACCESS_STORAGE_KEY = "esjekids_unlocked_v1";
+  // SHA-256 hashes of valid Lynk.id access codes
+  const VALID_ACCESS_HASHES = [
+    "78becd96618089811ee07defaa6f834146a227fd31aa60873dd533ad31624f56",
+    "6dac0656ae43f5f3470d62cfb69f039adaf9529a537fcf181fbea65d9bf34b0c"
+  ];
+
+  function isAppUnlocked() {
+    try {
+      return localStorage.getItem(ACCESS_STORAGE_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function showAccessLock() {
+    $("modal-access-lock").classList.remove("hidden");
+    document.body.classList.add("app-locked");
+    $("access-code-input").value = "";
+    $("access-error").classList.add("hidden");
+    setTimeout(() => $("access-code-input").focus(), 120);
+  }
+
+  function hideAccessLock() {
+    $("modal-access-lock").classList.add("hidden");
+    document.body.classList.remove("app-locked");
+  }
+
+  async function sha256Hex(str) {
+    const data = new TextEncoder().encode(str);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  async function handleUnlockSubmit() {
+    const raw = $("access-code-input").value.trim().toUpperCase();
+    if (!raw) {
+      $("access-error").textContent = "Silakan masukkan kode akses terlebih dahulu.";
+      $("access-error").classList.remove("hidden");
+      return;
+    }
+    try {
+      const digest = await sha256Hex(raw);
+      if (VALID_ACCESS_HASHES.includes(digest)) {
+        try { localStorage.setItem(ACCESS_STORAGE_KEY, "1"); } catch (_) {}
+        hideAccessLock();
+        playFanfare();
+        launchConfetti(30);
+        speak("Selamat datang di EsjeKids! Ayo belajar sambil bermain!");
+      } else {
+        playWrong();
+        $("access-error").textContent = "Kode akses belum sesuai. Pastikan penulisan sudah benar ya.";
+        $("access-error").classList.remove("hidden");
+      }
+    } catch (_) {
+      $("access-error").textContent = "Browser ini tidak mendukung verifikasi kode otomatis.";
+      $("access-error").classList.remove("hidden");
+    }
   }
 
   // Init
   refreshHeaderAndHome();
   bindEvents();
   scheduleBreakTimer();
+  if (!isAppUnlocked()) {
+    showAccessLock();
+  }
 })();
 
 </script>

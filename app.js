@@ -1149,15 +1149,94 @@
       }
     });
 
+    $("btn-lock-app").addEventListener("click", () => {
+      if (confirm("Kunci kembali aplikasi dan tampilkan layar Kode Akses?")) {
+        try { localStorage.removeItem(ACCESS_STORAGE_KEY); } catch (_) {}
+        $("modal-parent").classList.add("hidden");
+        showAccessLock();
+      }
+    });
+
     $("btn-dismiss-break").addEventListener("click", () => {
       playClick();
       $("modal-break").classList.add("hidden");
       scheduleBreakTimer();
     });
+
+    $("btn-unlock-app").addEventListener("click", handleUnlockSubmit);
+    $("access-code-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleUnlockSubmit();
+    });
+  }
+
+  // ====== ACCESS CODE LOCK (LYNK.ID) ======
+  const ACCESS_STORAGE_KEY = "esjekids_unlocked_v1";
+  // SHA-256 hashes of valid Lynk.id access codes
+  const VALID_ACCESS_HASHES = [
+    "78becd96618089811ee07defaa6f834146a227fd31aa60873dd533ad31624f56",
+    "6dac0656ae43f5f3470d62cfb69f039adaf9529a537fcf181fbea65d9bf34b0c"
+  ];
+
+  function isAppUnlocked() {
+    try {
+      return localStorage.getItem(ACCESS_STORAGE_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function showAccessLock() {
+    $("modal-access-lock").classList.remove("hidden");
+    document.body.classList.add("app-locked");
+    $("access-code-input").value = "";
+    $("access-error").classList.add("hidden");
+    setTimeout(() => $("access-code-input").focus(), 120);
+  }
+
+  function hideAccessLock() {
+    $("modal-access-lock").classList.add("hidden");
+    document.body.classList.remove("app-locked");
+  }
+
+  async function sha256Hex(str) {
+    const data = new TextEncoder().encode(str);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  async function handleUnlockSubmit() {
+    const raw = $("access-code-input").value.trim().toUpperCase();
+    if (!raw) {
+      $("access-error").textContent = "Silakan masukkan kode akses terlebih dahulu.";
+      $("access-error").classList.remove("hidden");
+      return;
+    }
+    try {
+      const digest = await sha256Hex(raw);
+      if (VALID_ACCESS_HASHES.includes(digest)) {
+        try { localStorage.setItem(ACCESS_STORAGE_KEY, "1"); } catch (_) {}
+        hideAccessLock();
+        playFanfare();
+        launchConfetti(30);
+        speak("Selamat datang di EsjeKids! Ayo belajar sambil bermain!");
+      } else {
+        playWrong();
+        $("access-error").textContent = "Kode akses belum sesuai. Pastikan penulisan sudah benar ya.";
+        $("access-error").classList.remove("hidden");
+      }
+    } catch (_) {
+      $("access-error").textContent = "Browser ini tidak mendukung verifikasi kode otomatis.";
+      $("access-error").classList.remove("hidden");
+    }
   }
 
   // Init
   refreshHeaderAndHome();
   bindEvents();
   scheduleBreakTimer();
+  if (!isAppUnlocked()) {
+    showAccessLock();
+  }
 })();

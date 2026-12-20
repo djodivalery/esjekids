@@ -335,6 +335,7 @@
       <div class="parent-actions">
         <button id="btn-save-parent" class="btn-tactile btn-teal" type="button">Simpan Pengaturan</button>
         <button id="btn-reset-progress" class="btn-tactile btn-coral-outline" type="button">Reset Progres</button>
+        <button id="btn-lock-app" class="btn-tactile btn-cream btn-sm" type="button">🔐 Kunci Aplikasi</button>
       </div>
       <p class="license-note">Lisensi Produk Digital Personal • EsjeKids Edukasi</p>
     </div>
@@ -347,6 +348,24 @@
       <h2 id="break-title">Waktunya Istirahat Mata!</h2>
       <p class="modal-desc">Hebat sudah belajar hari ini! Yuk lihat ke luar jendela dan minum air sebentar bersama Ayah/Bunda.</p>
       <button id="btn-dismiss-break" class="btn-tactile btn-amber btn-full" type="button">Lanjut Nanti / Mengerti</button>
+    </div>
+  </div>
+
+  <!-- ACCESS CODE LOCK SCREEN (LYNK.ID) -->
+  <div id="modal-access-lock" class="access-lock hidden" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <div class="access-card">
+      <div class="access-mascot" aria-hidden="true">🦁</div>
+      <div class="access-brand">⭐ EsjeKids</div>
+      <h2 id="access-title">Masukkan Kode Akses</h2>
+      <p class="access-desc">Masukkan kode akses yang Anda terima setelah pembelian di <strong>Lynk.id</strong>. Cukup dimasukkan <strong>1 kali</strong> di perangkat ini.</p>
+      <div class="access-input-wrap">
+        <input id="access-code-input" class="access-input" type="text" placeholder="Contoh: ESJEKIDS..." autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      </div>
+      <p id="access-error" class="gate-error hidden">Kode akses belum sesuai. Pastikan penulisan sudah benar ya.</p>
+      <button id="btn-unlock-app" class="btn-tactile btn-amber btn-full" type="button">
+        <span aria-hidden="true">🔓</span> Buka Aplikasi EsjeKids
+      </button>
+      <p class="access-foot">Belum punya kode? Dapatkan akses resmi di toko <strong>Lynk.id EsjeKids</strong>.</p>
     </div>
   </div>
 

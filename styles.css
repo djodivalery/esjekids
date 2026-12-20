@@ -1455,6 +1455,114 @@ body {
   color: var(--ink-soft);
 }
 
+/* Access Code Lock Screen */
+.access-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(254, 243, 199, 0.96), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(204, 251, 241, 0.92), transparent 38%),
+    radial-gradient(circle at 75% 86%, rgba(255, 228, 230, 0.92), transparent 42%),
+    linear-gradient(180deg, #fff8ee 0%, #ffefd9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.access-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 3px solid #f5dfc1;
+  border-radius: 34px;
+  padding: 34px 28px 28px;
+  text-align: center;
+  box-shadow: 0 12px 0 rgba(82, 54, 34, 0.08), 0 28px 60px rgba(82, 54, 34, 0.16);
+  animation: popBounce 0.3s ease;
+}
+
+.access-mascot {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fde68a 0%, #fbbf24 100%);
+  border: 5px solid #fff;
+  box-shadow: 0 10px 20px rgba(217, 119, 6, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+}
+
+.access-brand {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #92400e;
+  background: var(--amber-soft);
+  border: 2px solid #fde68a;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+.access-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.access-desc {
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.access-input-wrap {
+  margin-bottom: 12px;
+}
+
+.access-input {
+  width: 100%;
+  border: 3px solid #ecd5b8;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: #fffdf9;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.access-input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+.access-foot {
+  margin-top: 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+body.app-locked {
+  overflow: hidden;
+}
+
 /* Footer */
 .app-footer {
   position: relative;
